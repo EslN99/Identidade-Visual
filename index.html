@@ -52,6 +52,7 @@ p{font-size:30px;line-height:1.5;margin:0}
 .board-slide{display:flex;align-items:center;justify-content:center;padding:0 0 60px}
 .board{overflow:hidden;box-shadow:0 30px 80px rgba(20,21,24,.12)}
 .board iframe{border:0;display:block}
+iframe{pointer-events:none}
 .mock{display:grid;grid-template-columns:1090px 1fr;gap:96px;align-items:center;padding:100px 128px 170px}
 .mockimgs{display:flex;gap:24px;height:810px;justify-content:flex-start}
 .mockimgs img{height:100%;width:auto;max-width:100%;object-fit:cover;display:block;border-radius:4px;box-shadow:0 30px 70px rgba(20,21,24,.18)}
@@ -113,11 +114,14 @@ function go(n){n=Math.max(0,Math.min(sl.length-1,n));const prev=sl[i];prev.class
  bar.style.width=(i/(sl.length-1)*100)+'%';
  chrome.style.opacity=(i===0)?0:1;
  const dark=s.classList.contains('dark');chrome.style.color=dark?'#C9CBCF':'#8E9299';
- history.replaceState(null,'','#'+(i+1));}
-addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+ }
+function key(e){if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
  if(e.key==='Home')go(0);if(e.key==='End')go(sl.length-1);
- if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+ if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}}
+addEventListener('keydown',key);
+document.querySelectorAll('iframe').forEach(f=>{f.tabIndex=-1;f.addEventListener('load',()=>{try{f.contentWindow.addEventListener('keydown',key)}catch(err){}})});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(i+(d<0?1:-1));tx=null});
 document.querySelector('.nav.next').onclick=()=>go(i+1);document.querySelector('.nav.prev').onclick=()=>go(i-1);
 const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
 </script>
