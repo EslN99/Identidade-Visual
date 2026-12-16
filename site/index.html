@@ -717,8 +717,22 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 .foot a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:24px;transition:color .4s}
 .foot a:hover{color:var(--luar)}
 .foot a svg{width:18px;height:18px}
+.foot .legal .cnpj::before{content:'· '}
 .foot .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(142,146,153,.16);font-size:12px}
 @media (min-width:900px){.foot > .wrap:first-child{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.foot .brand{grid-column:auto}}
+@media (max-width:899px){
+  .foot{text-align:center}
+  .foot > .wrap:first-child{grid-template-columns:minmax(0,1fr);gap:0}
+  .foot .fcol{align-items:center;padding:28px 0;border-top:1px solid rgba(142,146,153,.16)}
+  .foot .brand{padding-top:0;border-top:0;padding-bottom:36px}
+  .foot .fcol.leg{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 24px}
+  .foot nav.fcol{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;justify-items:center;gap:12px 28px}
+  .foot nav.fcol .fh{grid-column:1/-1}
+  .foot .legal .cnpj{display:block}
+  .foot .legal .cnpj::before{content:''}
+  .foot .fh{width:100%;margin-bottom:6px}
+  .foot .legal{flex-direction:column;align-items:center;text-align:center;margin-top:0}
+}
 </style>
 <section class="sheet dark final" id="contato" aria-labelledby="h-fin">
   <div class="glow" aria-hidden="true"></div>
@@ -745,7 +759,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
       <a href="https://instagram.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>@lunae.assessoria</a>
       <a href="mailto:contato@lunae.com.br"><svg class="i" aria-hidden="true"><use href="#i-email"/></svg>contato@lunae.com.br</a>
     </div>
-    <div class="fcol">
+    <div class="fcol leg">
       <p class="label fh">legal</p>
       <a href="#privacidade">política de privacidade</a>
       <a href="#termos">termos de uso</a>
@@ -753,7 +767,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
     </div>
   </div>
   <div class="wrap legal">
-    <p>© <span id="ano">2026</span> Lunæ Assessoria Remota Ltda. · CNPJ 00.000.000/0001-00</p>
+    <p>© <span id="ano">2026</span> Lunæ Assessoria Remota Ltda.<span class="cnpj"> CNPJ 00.000.000/0001-00</span></p>
     <p>Atendimento 100% remoto para consultórios em todo o Brasil</p>
   </div>
 </footer>
@@ -962,6 +976,7 @@ $$('[data-count]').forEach(el => cio.observe(el));
 const float = $('#float'); let ctaVisible = 0, pastHero = false;
 const fio = new IntersectionObserver(es => es.forEach(e => { ctaVisible += e.isIntersecting ? 1 : (e.target._seen ? -1 : 0); e.target._seen = e.isIntersecting; }), { threshold: .2 });
 $$('.btn[data-wa]').forEach(el => { if (!el.closest('.nav')) fio.observe(el); });
+fio.observe($('footer'));
 
 /* ===== Rolagem ===== */
 const nav = $('#nav'), hero = $('#inicio'), heroIn = $('#heroIn');
