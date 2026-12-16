@@ -940,7 +940,7 @@ const SCRIPT = [
 const tick = '<svg viewBox="0 0 16 10" fill="none" stroke="#8E9299" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.5l2.6 2.5L9 2.5M6.5 8l.4.4L12.5 2.5"/></svg>';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let visible = false;
-const pio = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .35 });
+const pio = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .12 });
 pio.observe($('#phoneArea'));
 const whenVisible = async () => { while (!visible) await wait(250); };
 const scrollChat = () => chat.scrollTo({ top: chat.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
@@ -956,8 +956,8 @@ function add(m) {
 async function run() {
   if (reduce) { SCRIPT.forEach(add); steps.forEach(li => li.classList.add('on')); return; }
   for (;;) {
-    await whenVisible(); await wait(700);
-    for (const m of SCRIPT) {
+    await whenVisible(); await wait(100);
+    for (const [idx, m] of SCRIPT.entries()) {
       await whenVisible();
       if (m.t === 'in') {
         status.textContent = 'digitando…';
@@ -966,8 +966,8 @@ async function run() {
         await wait(Math.min(2600, 900 + m.x.length * 16));
         ty.remove(); status.textContent = 'online';
         add(m); await wait(900);
-      } else if (m.t === 'out') { await wait(1300); add(m); await wait(700); }
-      else { await wait(500); add(m); await wait(500); }
+      } else if (m.t === 'out') { await wait(idx < 2 ? 350 : 1300); add(m); await wait(700); }
+      else { await wait(idx ? 500 : 0); add(m); await wait(idx ? 500 : 150); }
     }
     await wait(6000);
     chat.style.transition = 'opacity .8s'; chat.style.opacity = 0; await wait(900);
