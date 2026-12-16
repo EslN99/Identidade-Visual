@@ -42,6 +42,7 @@ p{margin:0}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 :focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .nowrap{white-space:nowrap}
+svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Grão de filme: só no fundo, deriva lenta */
 .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.06;
@@ -90,6 +91,7 @@ p{margin:0}
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 12.5v5M9.5 15h5"/></symbol><symbol id="i-atendimento" viewBox="0 0 24 24"><path d="M4.5 18.5l1.2-3.6A7.5 7.5 0 1 1 9 18.2z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01" stroke-width="1.8"/></symbol><symbol id="i-confirmacao" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9 14.8l2 2 4-4"/></symbol><symbol id="i-followup" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v3.8h-3.8"/><path d="M12 8.5V12l2.5 1.5"/></symbol><symbol id="i-paciente" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol><symbol id="i-organizacao" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.3-8.5 4.3-8.5-4.3z"/><path d="M3.5 12l8.5 4.3 8.5-4.3M3.5 16.2l8.5 4.3 8.5-4.3"/></symbol><symbol id="i-whats" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.6 19z"/><path d="M9.3 8.8h1.4l.7 1.8-.9.7a5 5 0 0 0 2.6 2.6l.7-.9 1.8.7v1.4a.8.8 0 0 1-.9.8 6.8 6.8 0 0 1-6.2-6.2.8.8 0 0 1 .8-.9z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></symbol><symbol id="i-abrir" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-recolher" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01" stroke-width="2"/></symbol><symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol><symbol id="i-confianca" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.3c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.2z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-humano" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5c0 5.2-7.5 9.6-7.5 9.6z"/></symbol><symbol id="i-medico" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.6-4.4 3.3-6.8 7-6.8s6.4 2.4 7 6.8"/><path d="M9.5 14.2L12 18l2.5-3.8"/></symbol><symbol id="i-tempo" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.6"/><path d="M12.6 3.3a2.2 2.2 0 1 0 1.8 2.6 1.8 1.8 0 0 1-1.8-2.6z"/></symbol><symbol id="i-proximo" viewBox="0 0 24 24"><path d="M4 12h15.5M14 6.5l5.5 5.5-5.5 5.5"/></symbol></svg>
 
 <!-- NAVEGAÇÃO -->
 <style>
@@ -194,7 +196,7 @@ p{margin:0}
         <h1 id="h-hero" class="rv" style="--i:2">seu tempo,<br><em>nas mãos certas</em></h1>
         <p class="lead rv" style="--i:3">Cuidamos do atendimento do seu consultório no WhatsApp, do primeiro contato à consulta. Com acolhimento, método e dados claros.</p>
         <div class="btns rv" style="--i:4">
-          <a class="btn btn-solid" data-wa="hero" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H9l-5 4z"/></svg>agendar uma conversa</a>
+          <a class="btn btn-solid" data-wa="hero" href="https://wa.me/"><svg class="i" aria-hidden="true"><use href="#i-whats"/></svg>agendar uma conversa</a>
           <a class="btn btn-line" href="#atendimento">ver um atendimento</a>
         </div>
         <div class="facts rv" style="--i:5">
@@ -267,22 +269,22 @@ p{margin:0}
     </div>
     <div class="cards">
       <article class="card rv">
-        <div class="top"><span class="n">01</span><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 16.5h2"/></svg></div>
+        <div class="top"><span class="n">01</span><svg class="ic" aria-hidden="true"><use href="#i-agenda"/></svg></div>
         <h3>agenda</h3>
         <p class="muted">Organizada com a flexibilidade que a sua rotina pede: primeiras consultas, retornos, encaixes e remarcações.</p>
       </article>
       <article class="card lin rv" style="--i:1">
-        <div class="top"><span class="n">02</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9.5L4 20.5z"/><path d="M8 10h8M8 13h5"/></svg></div>
+        <div class="top"><span class="n">02</span><svg class="ic" aria-hidden="true"><use href="#i-atendimento"/></svg></div>
         <h3>atendimento</h3>
         <p class="muted">Respostas humanas e ágeis, com horário, valor e próximo passo sempre claros.</p>
       </article>
       <article class="card rv" style="--i:2">
-        <div class="top"><span class="n">03</span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.7L16.2 9.6"/></svg></div>
+        <div class="top"><span class="n">03</span><svg class="ic" aria-hidden="true"><use href="#i-confirmacao"/></svg></div>
         <h3>confirmação</h3>
         <p class="muted">Cada consulta é confirmada na véspera. Quando algo muda, a agenda é reorganizada.</p>
       </article>
       <article class="card lin rv">
-        <div class="top"><span class="n">04</span><svg class="ic" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></div>
+        <div class="top"><span class="n">04</span><svg class="ic" aria-hidden="true"><use href="#i-followup"/></svg></div>
         <h3>follow up</h3>
         <p class="muted">Retomamos o contato com quem pediu informação, no momento certo e com delicadeza.</p>
       </article>
@@ -314,7 +316,7 @@ p{margin:0}
 .notif{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(243,242,239,.06);border:1px solid rgba(142,146,153,.22);color:var(--nevoa);font-size:13px;line-height:1.4;opacity:.3;transform:translateY(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),background 1s var(--ease)}
 .notif.show{opacity:1;transform:none;background:rgba(243,242,239,.1)}
 .notif i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--luar);color:var(--noite);flex:none}
-.notif i svg{width:14px;height:14px}
+.notif i svg{width:16px;height:16px;stroke-width:1.4}
 .notif b{font-weight:400;display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--prata);margin-bottom:2px}
 .iphone{position:relative;z-index:2;width:min(78vw,320px);aspect-ratio:9/19.3;border-radius:52px;padding:10px;background:linear-gradient(145deg,#2a2c31,#0d0e10 40%,#26282d);
   box-shadow:0 0 0 1px #4a4d54 inset,0 0 0 2px #0b0c0e,0 50px 100px rgba(0,0,0,.55),0 20px 40px rgba(0,0,0,.35)}
@@ -372,7 +374,7 @@ p{margin:0}
         <li data-step="2"><span class="k">02</span><div><h3>acompanha com cuidado</h3><p>Retoma o contato no dia seguinte, sem pressa e sem pressão.</p></div></li>
         <li data-step="3"><span class="k">03</span><div><h3>agenda com clareza</h3><p>Valores, pagamento e horários no momento em que o paciente quer saber.</p></div></li>
       </ol>
-      <div class="btns rv" style="--i:2"><a class="btn btn-solid" data-wa="whats" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H9l-5 4z"/></svg>quero isso no meu consultório</a></div>
+      <div class="btns rv" style="--i:2"><a class="btn btn-solid" data-wa="whats" href="https://wa.me/"><svg class="i" aria-hidden="true"><use href="#i-whats"/></svg>quero isso no meu consultório</a></div>
     </div>
 
     <div class="phone-area" id="phoneArea">
@@ -388,7 +390,7 @@ p{margin:0}
             </span></div>
             <div class="wa-head">
               <svg class="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="av"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 0 16 0a7.3 7.3 0 0 1-16 0Z" fill="#F3F2EF"/></svg></div>
+              <div class="av"><svg viewBox="0 0 40 28" style="width:20px;height:14px;margin-top:3px"><path d="M27.30,-9.54 A19,19 0 1 0 27.30,25.54 A18.05,18.05 0 1 1 27.30,-9.54 Z" fill="#F3F2EF" transform="rotate(-90 20 8)"/></svg></div>
               <div class="who"><b>Consultório Dra. Paula</b><span id="waStatus">online</span></div>
               <div class="tools"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></div>
             </div>
@@ -403,8 +405,8 @@ p{margin:0}
         </div>
       </div>
       <div class="notes" aria-hidden="true">
-        <div class="notif" id="notif1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></i><div><b>Follow up</b>Maria retomou a conversa no dia seguinte.</div></div>
-        <div class="notif" id="notif2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg></i><div><b>Agenda</b>Quinta, às 14h. Consulta reservada para Maria.</div></div>
+        <div class="notif" id="notif1"><i><svg class="i" aria-hidden="true"><use href="#i-followup"/></svg></i><div><b>Follow up</b>Maria retomou a conversa no dia seguinte.</div></div>
+        <div class="notif" id="notif2"><i><svg class="i" aria-hidden="true"><use href="#i-confirmacao"/></svg></i><div><b>Agenda</b>Quinta, às 14h. Consulta reservada para Maria.</div></div>
       </div>
       <p class="label phone-cap">simulação · conversa ilustrativa</p>
     </div>
@@ -458,7 +460,7 @@ p{margin:0}
 .dlist{list-style:none;margin:32px 0 0;padding:0}
 .dlist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid rgba(142,146,153,.25);color:var(--nevoa);font-size:15px}
 .dlist li:last-child{border-bottom:1px solid rgba(142,146,153,.25)}
-.dlist svg{width:22px;height:22px;stroke:var(--luar);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.dlist svg{width:22px;height:22px;color:var(--luar);margin-top:1px}
 .report{background:var(--luar);color:var(--noite);border-radius:2px;padding:24px 20px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
 .report .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--nevoa)}
 .report .rh h3{font-size:24px}
@@ -485,9 +487,9 @@ p{margin:0}
       <h2 id="h-dados" class="rv" style="--i:1;margin-top:14px">você sabe o que acontece no seu WhatsApp</h2>
       <p class="intro-t rv" style="--i:2">Cada contato é registrado: quem chamou, por qual motivo e como a conversa terminou. Ao fim de cada semana e de cada mês, você recebe um relatório claro para decidir com segurança.</p>
       <ul class="dlist">
-        <li class="rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Quem entrou em contato e por quê.</li>
-        <li class="rv" style="--i:1"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14.5l2.2 2 4.8-4.5"/></svg>Consultas agendadas, confirmadas e remarcadas.</li>
-        <li class="rv" style="--i:2"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>O que ajustar para atender melhor, você e o paciente.</li>
+        <li class="rv"><svg class="i" aria-hidden="true"><use href="#i-paciente"/></svg>Quem entrou em contato e por quê.</li>
+        <li class="rv" style="--i:1"><svg class="i" aria-hidden="true"><use href="#i-confirmacao"/></svg>Consultas agendadas, confirmadas e remarcadas.</li>
+        <li class="rv" style="--i:2"><svg class="i" aria-hidden="true"><use href="#i-organizacao"/></svg>O que ajustar para atender melhor, você e o paciente.</li>
       </ul>
     </div>
     <div class="report rv" id="report" style="--i:1">
@@ -530,6 +532,9 @@ p{margin:0}
 .num:last-child{border-bottom:1px solid var(--nevoa)}
 .num b{font-family:var(--serif);font-weight:300;font-size:26px;line-height:1.1}
 .num span{color:var(--grafite);font-size:14px;line-height:1.5}
+.num b{display:flex;align-items:center;gap:12px}
+.num b svg{width:22px;height:22px;color:var(--grafite)}
+@media (max-width:639px){.num span{padding-left:34px}}
 @media (min-width:640px){.gallery{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.gallery .g1{grid-column:1;grid-row:1/3;aspect-ratio:auto;min-height:520px}.gallery .g2,.gallery .g3{aspect-ratio:auto}}
 @media (min-width:1024px){
   .eq-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:center}
@@ -550,9 +555,9 @@ p{margin:0}
       <p class="muted rv" style="--i:2">A Lunæ foi criada por Ana Almada e Hend Garcia, com experiência na rotina de consultórios médicos.</p>
       <p class="muted rv" style="--i:3">Sabemos receber bem, explicar com clareza e conduzir o paciente até a consulta, com o cuidado que o seu nome merece.</p>
       <div class="nums">
-        <div class="num rv"><b>experiência</b><span>Método construído na rotina real de consultórios.</span></div>
-        <div class="num rv" style="--i:1"><b>humanização</b><span>Gente de verdade em cada mensagem.</span></div>
-        <div class="num rv" style="--i:2"><b>flexibilidade</b><span>A agenda se adapta à sua rotina.</span></div>
+        <div class="num rv"><b><svg class="i" aria-hidden="true"><use href="#i-confianca"/></svg>experiência</b><span>Método construído na rotina real de consultórios.</span></div>
+        <div class="num rv" style="--i:1"><b><svg class="i" aria-hidden="true"><use href="#i-humano"/></svg>humanização</b><span>Gente de verdade em cada mensagem.</span></div>
+        <div class="num rv" style="--i:2"><b><svg class="i" aria-hidden="true"><use href="#i-organizacao"/></svg>flexibilidade</b><span>A agenda se adapta à sua rotina.</span></div>
       </div>
     </div>
   </div>
@@ -584,6 +589,40 @@ p{margin:0}
   <div class="wrap cap label"><span>rotina lunæ · luz natural</span><span class="hint"><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5h26M5 1L1 5l4 4M23 1l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>arraste para ver</span></div>
 </section>
 
+<!-- DEPOIMENTOS -->
+<style>
+.depo{padding:var(--sec) 0}
+.depo .model{display:inline-block;margin-top:16px;padding:6px 10px;border:1px dashed var(--prata);color:var(--grafite)}
+.qgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.quote{position:relative;display:flex;flex-direction:column;padding:32px 24px 28px;background:var(--luar);border:1px solid var(--nevoa);border-radius:2px}
+.quote::before{content:"\201C";font-family:var(--serif);font-size:72px;line-height:.6;color:var(--nevoa);margin-bottom:16px}
+.quote blockquote{margin:0 0 28px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:22px;line-height:1.35;color:var(--noite)}
+.quote .who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px;border-top:1px solid var(--nevoa)}
+.quote .av{width:44px;height:44px;border-radius:50%;background:var(--linho);border:1px solid var(--nevoa);display:grid;place-items:center;color:var(--prata)}
+.quote .av svg{width:22px;height:22px}
+.quote .who b{display:block;font-weight:400;font-size:15px}
+.quote .who span{font-size:13px;color:var(--grafite)}
+@media (min-width:768px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.quote{padding:40px 32px 32px}}
+</style>
+<section class="sheet linho depo" id="depoimentos" aria-labelledby="h-depo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label muted rv">depoimentos</p>
+      <h2 id="h-depo" class="rv" style="--i:1">quem confia a agenda à Lunæ</h2>
+      <p class="label model rv" style="--i:2">modelo · substituir por depoimentos reais e autorizados</p>
+    </div>
+    <div class="qgrid">
+      <figure class="quote rv" style="margin:0"><blockquote>Espaço para o depoimento de um médico atendido pela Lunæ, com autorização para publicação.</blockquote>
+        <figcaption class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#i-medico"/></svg></span><span><b>Nome do médico</b><span>Especialidade · cidade</span></span></figcaption></figure>
+      <figure class="quote rv" style="--i:1;margin:0"><blockquote>Espaço para o depoimento de um médico atendido pela Lunæ, com autorização para publicação.</blockquote>
+        <figcaption class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#i-medico"/></svg></span><span><b>Nome do médico</b><span>Especialidade · cidade</span></span></figcaption></figure>
+      <figure class="quote rv" style="--i:2;margin:0"><blockquote>Espaço para o depoimento de um médico atendido pela Lunæ, com autorização para publicação.</blockquote>
+        <figcaption class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#i-medico"/></svg></span><span><b>Nome do médico</b><span>Especialidade · cidade</span></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- PERFIL -->
 <style>
 .perfil{padding:var(--sec) 0}
@@ -595,12 +634,12 @@ p{margin:0}
 .tags li{border:1px solid rgba(142,146,153,.5);padding:8px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa)}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .checks li{display:flex;gap:14px;align-items:flex-start;color:var(--nevoa);font-size:15px}
-.checks svg{width:20px;height:20px;flex:none;margin-top:2px;stroke:var(--luar);fill:none;stroke-width:1.1}
+.checks svg{width:20px;height:20px;margin-top:2px;color:var(--luar)}
 .perfil-card .btns{margin-top:32px}
 @media (min-width:640px){.perfil-card{padding:56px 48px}}
 @media (min-width:1024px){.perfil-card{padding:88px;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px;align-items:end}}
 </style>
-<section class="sheet linho perfil" id="perfil" aria-labelledby="h-pf">
+<section class="sheet luar perfil" id="perfil" aria-labelledby="h-pf">
   <div class="wrap">
     <div class="perfil-card rv">
       <div class="glow" aria-hidden="true"></div>
@@ -612,12 +651,51 @@ p{margin:0}
       </div>
       <div>
         <ul class="checks">
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.7L16.2 9.6"/></svg>Você responde pacientes entre uma consulta e outra.</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.7L16.2 9.6"/></svg>Faltas e remarcações desorganizam a semana.</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.7L16.2 9.6"/></svg>Pacientes interessados ficam sem retorno.</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Você responde pacientes entre uma consulta e outra.</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Faltas e remarcações desorganizam a semana.</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Pacientes interessados ficam sem retorno.</li>
         </ul>
         <div class="btns dark" style="background:none"><a class="btn btn-solid" data-wa="perfil" href="https://wa.me/">falar com a lunæ</a></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERGUNTAS FREQUENTES -->
+<style>
+.faq{padding:var(--sec) 0}
+.faq-grid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+.faq .side .btns{margin-top:32px}
+.qa{border-top:1px solid var(--nevoa)}
+.qa:last-child{border-bottom:1px solid var(--nevoa)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:18px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .t{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--nevoa);border-radius:50%;flex:none;transition:background .4s var(--ease),color .4s var(--ease)}
+.qa summary .t svg{width:18px;height:18px}
+.qa summary .t .m{display:none}
+.qa[open] summary .t{background:var(--noite);color:var(--luar);border-color:var(--noite)}
+.qa[open] summary .t .p{display:none}.qa[open] summary .t .m{display:block}
+.qa .a{padding:0 56px 24px 0;color:var(--grafite);max-width:40em}
+.qa[open] .a{animation:faqIn .6s var(--ease)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}}
+.faq h2{overflow-wrap:break-word}
+@media (min-width:1024px){.faq h2{font-size:clamp(32px,3.2vw,46px)}.faq-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px}.faq .side{position:sticky;top:calc(var(--nav) + 48px);align-self:start}.qa summary{font-size:23px}}
+</style>
+<section class="sheet linho faq" id="duvidas" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div class="side">
+      <p class="label muted rv">perguntas frequentes</p>
+      <h2 id="h-faq" class="rv" style="--i:1;margin-top:14px">o que os médicos costumam perguntar</h2>
+      <div class="btns rv" style="--i:2"><a class="btn btn-line" data-wa="duvida" href="https://wa.me/"><svg class="i" aria-hidden="true"><use href="#i-whats"/></svg>fale com a gente</a></div>
+    </div>
+    <div class="list rv" style="--i:1">
+      <details class="qa"><summary>A Lunæ substitui a minha secretária?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Pode substituir no consultório solo ou complementar a recepção da clínica. O formato é desenhado com você, de acordo com a sua rotina.</p></details>
+      <details class="qa"><summary>O atendimento é feito por pessoas?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Sim. Cada conversa é conduzida por uma pessoa da equipe Lunæ, com método e no tom do seu consultório.</p></details>
+      <details class="qa"><summary>Como funciona o começo?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Primeiro entendemos a sua rotina, o seu paciente e a forma de falar do consultório. Depois definimos com você o roteiro de atendimento e as regras da agenda. Só então a equipe assume.</p></details>
+      <details class="qa"><summary>Como acompanho os atendimentos?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Você recebe relatórios semanais e mensais com os contatos recebidos, os motivos de cada conversa, as consultas agendadas e o que ajustar.</p></details>
+      <details class="qa"><summary>Como ficam o sigilo e os dados dos pacientes?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Cada informação é tratada com discrição, de acordo com a LGPD, e usada apenas para o atendimento do seu consultório.</p></details>
+      <details class="qa"><summary>Quais especialidades vocês atendem?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Especialistas com RQE, principalmente reumatologia, nefrologia, urologia, ginecologia, cardiologia e endocrinologia.</p></details>
+      <details class="qa"><summary>Quanto custa?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">O investimento depende do volume de atendimentos e da rotina do consultório. Conte como está a sua agenda e apresentamos uma proposta.</p></details>
     </div>
   </div>
 </section>
@@ -629,13 +707,18 @@ p{margin:0}
 .final h2.sig-phrase{font-size:clamp(26px,6vw,40px);line-height:1.2;color:var(--nevoa);margin:36px 0 18px}
 .final p.txt{color:var(--prata);max-width:28em;margin:0 auto 36px}
 .final .btns{align-items:center;justify-content:center}
-.foot{padding:48px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid rgba(142,146,153,.2);color:var(--prata);font-size:13px}
-.foot .wrap{display:grid;gap:28px}
+.foot{padding:64px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgba(142,146,153,.2);color:var(--prata);font-size:14px}
+.foot > .wrap:first-child{display:grid;gap:40px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot .brand{grid-column:1/-1}
 .foot img{width:150px;height:auto}
-.foot a{text-decoration:none}
+.foot .fq{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--nevoa)}
+.foot .fcol{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.foot .fh{color:var(--nevoa);margin-bottom:4px}
+.foot a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:24px;transition:color .4s}
 .foot a:hover{color:var(--luar)}
-.foot .row{display:flex;flex-wrap:wrap;gap:12px 28px}
-@media (min-width:1024px){.foot .wrap{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:48px}.foot .row{justify-content:center}}
+.foot a svg{width:18px;height:18px}
+.foot .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(142,146,153,.16);font-size:12px}
+@media (min-width:900px){.foot > .wrap:first-child{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.foot .brand{grid-column:auto}}
 </style>
 <section class="sheet dark final" id="contato" aria-labelledby="h-fin">
   <div class="glow" aria-hidden="true"></div>
@@ -643,16 +726,35 @@ p{margin:0}
     <div class="sig" data-sig aria-hidden="true"></div>
     <h2 id="h-fin" class="sig-phrase">seu tempo, nas mãos certas</h2>
     <p class="txt rv">Conte como está a agenda do seu consultório. Respondemos pelo WhatsApp, com calma e pelo nome.</p>
-    <div class="btns rv" style="--i:1"><a class="btn btn-solid" data-wa="final" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H9l-5 4z"/></svg>agendar uma conversa</a></div>
+    <div class="btns rv" style="--i:1"><a class="btn btn-solid" data-wa="final" href="https://wa.me/"><svg class="i" aria-hidden="true"><use href="#i-whats"/></svg>agendar uma conversa</a></div>
   </div>
 </section>
 <footer class="sheet dark flat foot">
   <div class="wrap">
-    <img src="img/logo6_luar.png" alt="Lunæ, assessoria remota" width="582" height="346" loading="lazy">
-    <nav class="row label" aria-label="Rodapé">
-      <a href="#servicos">serviços</a><a href="#atendimento">atendimento</a><a href="#metodo">método</a><a href="#equipe">equipe</a><a data-wa="rodape" href="https://wa.me/">whatsapp</a>
+    <div class="fcol brand">
+      <img src="img/logo6_luar.png" alt="Lunæ, assessoria remota" width="582" height="346" loading="lazy">
+      <p class="fq">seu tempo, nas mãos certas</p>
+    </div>
+    <nav class="fcol" aria-label="Rodapé">
+      <p class="label fh">navegação</p>
+      <a href="#servicos">serviços</a><a href="#atendimento">atendimento</a><a href="#metodo">método</a><a href="#dados">dados</a><a href="#equipe">equipe</a><a href="#duvidas">dúvidas</a>
     </nav>
-    <p>© <span id="ano">2026</span> Lunæ · assessoria remota para consultórios médicos</p>
+    <div class="fcol">
+      <p class="label fh">contato</p>
+      <a data-wa="rodape" href="https://wa.me/"><svg class="i" aria-hidden="true"><use href="#i-whats"/></svg>WhatsApp</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>@lunae.assessoria</a>
+      <a href="mailto:contato@lunae.com.br"><svg class="i" aria-hidden="true"><use href="#i-email"/></svg>contato@lunae.com.br</a>
+    </div>
+    <div class="fcol">
+      <p class="label fh">legal</p>
+      <a href="#privacidade">política de privacidade</a>
+      <a href="#termos">termos de uso</a>
+      <span>Atendimento conforme a LGPD</span>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© <span id="ano">2026</span> Lunæ Assessoria Remota Ltda. · CNPJ 00.000.000/0001-00</p>
+    <p>Atendimento 100% remoto para consultórios em todo o Brasil</p>
   </div>
 </footer>
 </main>
@@ -663,10 +765,10 @@ p{margin:0}
   box-shadow:0 18px 40px rgba(20,21,24,.35),0 0 0 1px rgba(243,242,239,.16);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
   opacity:0;transform:translate3d(0,20px,0);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .float.show{opacity:1;transform:none;pointer-events:auto}
-.float svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.2}
+.float svg{width:20px;height:20px}
 </style>
 <a class="float" id="float" data-wa="flutuante" href="https://wa.me/" aria-label="Conversar com a Lunæ no WhatsApp">
-  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H9l-5 4z"/><path d="M8 10.5h8M8 13.5h5"/></svg>conversar
+  <svg class="i" aria-hidden="true"><use href="#i-whats"/></svg>conversar
 </a>
 
 <script>
@@ -675,6 +777,7 @@ p{margin:0}
 const WHATSAPP = '5500000000000';
 const MSG = {
   padrao: 'Olá! Vim pelo site da Lunæ e gostaria de conversar sobre a assessoria para o meu consultório.',
+  duvida: 'Olá! Vim pelo site da Lunæ e tenho uma dúvida sobre a assessoria.',
   whats:  'Olá! Vi a simulação de atendimento no site da Lunæ e quero entender como funcionaria no meu consultório.',
   perfil: 'Olá! Sou médico(a) especialista e quero conversar sobre a assessoria da Lunæ.'
 };
