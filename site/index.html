@@ -150,23 +150,8 @@ p{margin:0;text-wrap:pretty}
 @keyframes sigT{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sigD{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes sigF{from{opacity:0}to{opacity:1}}
-.intro{position:fixed;inset:0;z-index:100;background:var(--noite);color:var(--luar);display:grid;place-items:center;overflow:hidden;transition:opacity 1s var(--ease),visibility 1s}
-.intro.out{opacity:0;visibility:hidden}
-.intro .glow{background:radial-gradient(circle at 80% 10%,rgba(243,242,239,.2),rgba(243,242,239,0) 55%)}
-.intro-window{position:absolute;inset:-120px;background:repeating-linear-gradient(115deg,rgba(243,242,239,0) 0 140px,rgba(243,242,239,.02) 140px 220px);filter:blur(22px);animation:janela 7s ease-in-out infinite alternate}
-@keyframes janela{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
-.intro-phrase{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(56px + env(safe-area-inset-bottom));text-align:center;font-family:var(--serif);font-weight:300;font-size:clamp(22px,5vw,34px);color:var(--nevoa)}
-.intro-skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;min-height:44px;padding:0 14px;background:none;border:0;color:var(--prata);cursor:pointer}
-.intro-skip:hover{color:var(--luar)}
 @media (prefers-reduced-motion:reduce){.sig-word,.sig-moon,.sig-desc,.sig-phrase{opacity:1!important;transform:none!important;filter:none!important}.sig-line{transform:none!important}.sig-word.shine{display:none}.intro{display:none}}
 </style>
-<div class="intro play" id="intro" aria-hidden="true">
-  <div class="glow"></div><div class="intro-window"></div>
-  <div class="sig" data-sig></div>
-  <p class="sig-phrase intro-phrase">seu tempo, nas mãos certas</p>
-  <button class="intro-skip label" id="skip" type="button" tabindex="-1">pular</button>
-</div>
-
 <main>
 
 <!-- HERO: lua crescente em pontilhado -->
@@ -178,6 +163,8 @@ p{margin:0;text-wrap:pretty}
 .cres-col{display:flex;flex-direction:column;align-items:center}
 .cres{position:relative;width:min(80vw,400px,44svh);aspect-ratio:1}
 .phase{margin-top:8px;color:var(--prata);transition:opacity .25s;min-height:1.5em;text-align:center}
+.phase.quote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:16px;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--grafite);max-width:24em;transition:opacity .9s}
+@media (min-width:900px){.phase.quote{font-size:17px}}
 .cres canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .hero-copy .label{color:var(--grafite)}
 .hero h1{font-size:clamp(42px,11.5vw,64px);line-height:1.02;margin:12px 0 16px}
@@ -708,18 +695,8 @@ const fsig = $('#finalSig');
 const sio = new IntersectionObserver(es => { if (es[0].isIntersecting) { fsig.classList.add('play'); sio.disconnect(); } }, { threshold: .4 });
 sio.observe(fsig);
 
-/* Abertura: toca uma vez por sessão */
-const intro = $('#intro');
-let seen = false; try { seen = sessionStorage.getItem('lunaeIntro') === '1'; sessionStorage.setItem('lunaeIntro', '1'); } catch (e) {}
-const introDone = new Promise(res => {
-  if (reduce || seen) { intro.remove(); res(); return; }
-  document.documentElement.style.overflow = 'hidden';
-  let done = false;
-  const end = () => { if (done) return; done = true; intro.classList.add('out'); document.documentElement.style.overflow = ''; res(); setTimeout(() => intro.remove(), 1100); };
-  setTimeout(end, 4900);
-  intro.addEventListener('click', end);
-  addEventListener('keydown', end, { once: true });
-});
+/* Sem abertura: a hero começa direto */
+const introDone = Promise.resolve();
 
 /* ===== Lua crescente em pontilhado (hero): constrói-se pelas fases da lua =====
    lua nova → crescente → cheia → minguante → para na semilua com as pontas para cima */
@@ -741,7 +718,7 @@ function crescent(cv, cap) {
     if (e < 900) return 'lua nova';
     if (e < 3900) return sy > -1.9 ? 'crescente' : 'lua cheia';
     if (e < 6400) return 'minguante';
-    return 'cada fase, no seu tempo';
+    return 'Como a lua, que move as marés em silêncio, a Lunæ organiza a rotina sem aparecer.';
   }
   function build() {
     W = cv.clientWidth; H = cv.clientHeight; if (!W) return;
@@ -779,7 +756,7 @@ function crescent(cv, cap) {
       ctx.globalAlpha = a;
       ctx.fillRect(x - s / 2, y - s / 2, s, s);
     }
-    if (cap) { const n = phaseName(e, sy); if (n !== lastCap) { lastCap = n; cap.style.opacity = 0; setTimeout(() => { cap.textContent = n; cap.style.opacity = 1; }, 250); } }
+    if (cap) { const n = phaseName(e, sy); if (n !== lastCap) { lastCap = n; const q = e >= 6400; cap.style.opacity = 0; setTimeout(() => { cap.textContent = n; cap.classList.toggle('quote', q); cap.style.opacity = 1; }, 250); } }
   }
   function loop(t) { draw(t); if (on && !reduce) raf = requestAnimationFrame(loop); }
   build();
