@@ -166,8 +166,8 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 .cres-col{display:flex;flex-direction:column;align-items:center}
 .cres{position:relative;width:min(80vw,400px,44svh);aspect-ratio:1}
 .phase{margin-top:8px;color:var(--prata);transition:opacity .25s;min-height:1.5em;text-align:center}
-.phase.quote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:16px;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--grafite);max-width:24em;transition:opacity .9s}
-@media (min-width:900px){.phase.quote{font-size:17px}}
+.phase.phrase{font-family:var(--serif);font-style:italic;font-weight:300;font-size:16px;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--grafite);max-width:24em;transition:opacity .9s}
+@media (min-width:900px){.phase.phrase{font-size:17px}}
 .cres canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .hero-copy .label{color:var(--grafite)}
 .hero h1{font-size:clamp(42px,11.5vw,64px);line-height:1.02;margin:12px 0 16px}
@@ -874,7 +874,7 @@ function crescent(cv, cap) {
       ctx.globalAlpha = a;
       ctx.fillRect(x - s / 2, y - s / 2, s, s);
     }
-    if (cap) { const n = phaseName(e, sy); if (n !== lastCap) { lastCap = n; const q = e >= 6400; cap.style.opacity = 0; setTimeout(() => { cap.textContent = n.replace(/ (\S{1,3}) (\S+)$/, '\u00a0$1\u00a0$2').replace(/ (\S+)$/, '\u00a0$1'); cap.classList.toggle('quote', q); cap.style.opacity = 1; }, 250); } }
+    if (cap) { const n = phaseName(e, sy); if (n !== lastCap) { lastCap = n; const q = e >= 6400; cap.style.opacity = 0; setTimeout(() => { cap.textContent = n.replace(/ (\S{1,3}) (\S+)$/, '\u00a0$1\u00a0$2').replace(/ (\S+)$/, '\u00a0$1'); cap.classList.toggle('phrase', q); cap.style.opacity = 1; }, 250); } }
   }
   function loop(t) { draw(t); if (on && !reduce) raf = requestAnimationFrame(loop); }
   build();
