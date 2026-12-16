@@ -368,9 +368,9 @@ p{margin:0}
       <p class="label rv" style="color:var(--prata)">um atendimento lunæ</p>
       <h2 id="h-wa" class="rv" style="--i:1;margin-top:14px">o que o seu paciente vê no WhatsApp</h2>
       <ol class="steps" id="steps">
-        <li data-step="1"><span class="k">01</span><div><h3>acolhe pelo nome</h3><p>Resposta em minutos, no tom do seu consultório.</p></div></li>
-        <li data-step="2"><span class="k">02</span><div><h3>agenda com clareza</h3><p>Horário, valor e duração em uma única mensagem.</p></div></li>
-        <li data-step="3"><span class="k">03</span><div><h3>confirma na véspera</h3><p>A consulta chega ao dia certo, sem surpresas.</p></div></li>
+        <li data-step="1"><span class="k">01</span><div><h3>escuta antes de agendar</h3><p>Pergunta, entende o caso e acolhe com calma.</p></div></li>
+        <li data-step="2"><span class="k">02</span><div><h3>acompanha com cuidado</h3><p>Retoma o contato no dia seguinte, sem pressa e sem pressão.</p></div></li>
+        <li data-step="3"><span class="k">03</span><div><h3>agenda com clareza</h3><p>Valores, pagamento e horários no momento em que o paciente quer saber.</p></div></li>
       </ol>
       <div class="btns rv" style="--i:2"><a class="btn btn-solid" data-wa="whats" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H9l-5 4z"/></svg>quero isso no meu consultório</a></div>
     </div>
@@ -403,8 +403,8 @@ p{margin:0}
         </div>
       </div>
       <div class="notes" aria-hidden="true">
-        <div class="notif" id="notif1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg></i><div><b>Agenda</b>Quinta, às 14h. Horário reservado para Maria.</div></div>
-        <div class="notif" id="notif2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg></i><div><b>Confirmação</b>Maria confirmou a consulta de amanhã.</div></div>
+        <div class="notif" id="notif1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></i><div><b>Follow up</b>Maria retomou a conversa no dia seguinte.</div></div>
+        <div class="notif" id="notif2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg></i><div><b>Agenda</b>Quinta, às 14h. Consulta reservada para Maria.</div></div>
       </div>
       <p class="label phone-cap">simulação · conversa ilustrativa</p>
     </div>
@@ -941,16 +941,28 @@ setInterval(() => float.classList.toggle('show', pastHero && ctaVisible <= 0), 4
 /* ===== Simulação de atendimento no WhatsApp ===== */
 const chat = $('#chat'), status = $('#waStatus'), steps = $$('#steps li'), n1 = $('#notif1'), n2 = $('#notif2');
 const SCRIPT = [
-  { t: 'day', x: 'hoje' },
-  { t: 'out', x: 'Boa tarde! Gostaria de marcar uma consulta com a Dra. Paula.', h: '14:02', s: 1 },
-  { t: 'in', x: 'Olá, Maria. Que bom falar com você.', h: '14:03' },
-  { t: 'in', x: 'A Dra. Paula tem horário na quinta, às 14h. A consulta é R$ 800 e dura cerca de uma hora. Posso reservar para você?', h: '14:03', s: 2 },
-  { t: 'out', x: 'Pode reservar, sim. Obrigada!', h: '14:04' },
-  { t: 'in', x: 'Reservado: quinta, às 14h, com a Dra. Paula. Na véspera, confirmo com você por aqui.', h: '14:04', n: n1 },
+  { t: 'day', x: 'terça' },
+  { t: 'out', x: 'Boa tarde! Queria saber sobre consulta com a Dra. Paula.', h: '14:02' },
+  { t: 'in', x: 'Boa tarde! Tudo bem? Aqui é a Júlia, da equipe da Dra. Paula.', h: '14:03', s: 1 },
+  { t: 'in', x: 'Com quem eu falo?', h: '14:03' },
+  { t: 'out', x: 'Maria', h: '14:04' },
+  { t: 'in', x: 'Que bom falar com você, Maria.', h: '14:04' },
+  { t: 'in', x: 'Me conta um pouco: o que te levou a procurar a Dra. Paula?', h: '14:04' },
+  { t: 'out', x: 'Tenho sentido muita dor nas mãos, principalmente de manhã. Já faz uns meses.', h: '14:06' },
+  { t: 'in', x: 'Imagino o quanto isso pesa na sua rotina.', h: '14:07' },
+  { t: 'in', x: 'A Dra. Paula acompanha muitos casos assim. A primeira consulta dura cerca de uma hora, justamente para entender tudo com calma.', h: '14:07' },
+  { t: 'out', x: 'Vou conversar em casa e te falo.', h: '14:09' },
+  { t: 'in', x: 'Claro, fique à vontade. Estou por aqui.', h: '14:09' },
   { t: 'day', x: 'quarta' },
-  { t: 'in', x: 'Olá, Maria. Sua consulta com a Dra. Paula é amanhã, às 14h. Posso confirmar sua presença?', h: '09:30', s: 3 },
-  { t: 'out', x: 'Confirmada! Até amanhã.', h: '09:41', n: n2 },
-  { t: 'in', x: 'Perfeito. Até amanhã, Maria.', h: '09:42' }
+  { t: 'in', x: 'Bom dia, Maria. Tudo bem com você?', h: '10:15', s: 2 },
+  { t: 'in', x: 'Passando para saber como estão as dores e se ficou alguma dúvida sobre a consulta.', h: '10:15' },
+  { t: 'in', x: 'Se quiser, posso te explicar os valores e as formas de pagamento.', h: '10:16' },
+  { t: 'out', x: 'Bom dia! Quero sim, obrigada por lembrar.', h: '10:31', n: n1 },
+  { t: 'in', x: 'Imagina. A consulta é R$\u00a0800 e pode ser no Pix ou no cartão.', h: '10:32', s: 3 },
+  { t: 'in', x: 'A Dra. Paula tem quinta, às 14h, ou sexta, às 9h. Algum fica bom para você?', h: '10:32' },
+  { t: 'out', x: 'Quinta, às 14h, é perfeito.', h: '10:34' },
+  { t: 'in', x: 'Reservado, Maria. Na véspera eu te lembro por aqui.', h: '10:35', n: n2 },
+  { t: 'in', x: 'Qualquer coisa, é só me chamar. Vamos cuidar de você.', h: '10:35' }
 ];
 const tick = '<svg viewBox="0 0 16 10" fill="none" stroke="#8E9299" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.5l2.6 2.5L9 2.5M6.5 8l.4.4L12.5 2.5"/></svg>';
 const wait = ms => new Promise(r => setTimeout(r, ms));
