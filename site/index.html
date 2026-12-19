@@ -35,6 +35,7 @@ img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;letter-spacing:-.005em;text-wrap:balance}
 h2{font-size:var(--h2);line-height:1.08}
+h1,h2,h3{overflow-wrap:break-word}
 p,li,.num span,.kpi span,.bl span{text-wrap:pretty}
 p{margin:0}
 .label{display:block;font-family:var(--sans);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.3em;text-transform:uppercase}
@@ -462,7 +463,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 .dlist li:last-child{border-bottom:1px solid rgba(142,146,153,.25)}
 .dlist svg{width:22px;height:22px;color:var(--luar);margin-top:1px}
 .report{background:var(--luar);color:var(--noite);border-radius:2px;padding:24px 20px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
-.report .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--nevoa)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;padding-bottom:16px;border-bottom:1px solid var(--nevoa)}
 .report .rh h3{font-size:24px}
 .report .rh .label{color:var(--grafite)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--nevoa);margin:20px 0 24px;border:1px solid var(--nevoa)}
@@ -521,7 +522,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 .gallery img{width:100%;height:114%;object-fit:cover;will-change:transform}
 .gallery .g1{grid-column:1/-1;aspect-ratio:4/4.6}
 .gallery .g2,.gallery .g3{aspect-ratio:1}
-.gallery .tag{grid-column:1/-1;background:var(--noite);color:var(--luar);padding:20px 22px;border-radius:2px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.gallery .tag{grid-column:1/-1;background:var(--noite);color:var(--luar);padding:20px 22px;border-radius:2px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .gallery .tag .label{color:var(--prata)}
 .gallery .tag p:last-child{font-family:var(--serif);font-size:22px;line-height:1.2;text-align:right}
 .equipe .txt h2{margin:14px 0 20px}
@@ -946,19 +947,35 @@ const big = $('[data-words]');
 big.innerHTML = big.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 const words = [...big.querySelectorAll('.w')];
 
-/* Sem palavras viúvas: a última palavra de cada texto nunca fica sozinha na linha */
-function noWidow(el) {
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
-  while (w.nextNode()) nodes.push(w.currentNode);
+/* Sem palavras viúvas, sem estourar a largura:
+   a última palavra se prende à anterior só se a linha ainda couber; se não couber, volta ao normal */
+const WID = $$('h1,h2,h3,p,li,.num span,.kpi span,.bl span').filter(el => !el.closest('.screen,.nav,.sig'));
+WID.forEach(el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); el._tx = []; while (w.nextNode()) el._tx.push([w.currentNode, w.currentNode.nodeValue]); });
+function joinTail(el, short) {
+  const nodes = el._tx.map(x => x[0]);
   for (let i = nodes.length - 1; i >= 0; i--) {
     const n = nodes[i], t = n.nodeValue;
     if (!/\S/.test(t) && /\s/.test(t) && i < nodes.length - 1) { n.nodeValue = '\u00a0'; return; }
     const m = t.match(/^([\s\S]*\S)[ \t\n]+(\S+[ \t\n]*)$/);
-    if (m) { let head = m[1]; const k = head.match(/^([\s\S]*\S)[ \t\n]+(\S{1,3})$/); if (k) head = k[1] + '\u00a0' + k[2]; n.nodeValue = head + '\u00a0' + m[2].trimEnd(); return; }
+    if (m) { let head = m[1]; if (short) { const k = head.match(/^([\s\S]*\S)[ \t\n]+(\S{1,3})$/); if (k) head = k[1] + '\u00a0' + k[2]; }
+      n.nodeValue = head + '\u00a0' + m[2].trimEnd(); return; }
     if (/\s/.test(t.trim())) return;
   }
 }
-$$('h1,h2,h3,p,li,.num span,.kpi span,.bl span').forEach(el => { if (!el.closest('.screen,.nav,.sig')) noWidow(el); });
+const fits = el => el.scrollWidth <= el.clientWidth + 1;
+function noWidows() {
+  WID.forEach(el => {
+    el._tx.forEach(([n, v]) => n.nodeValue = v);
+    if (!el.offsetParent) return;
+    joinTail(el, true); if (fits(el)) return;
+    el._tx.forEach(([n, v]) => n.nodeValue = v);
+    joinTail(el, false); if (fits(el)) return;
+    el._tx.forEach(([n, v]) => n.nodeValue = v);
+  });
+}
+noWidows();
+let wt; addEventListener('resize', () => { clearTimeout(wt); wt = setTimeout(noWidows, 150); });
+document.fonts && document.fonts.ready.then(noWidows);
 
 /* Contadores */
 const cio = new IntersectionObserver(es => es.forEach(e => {
