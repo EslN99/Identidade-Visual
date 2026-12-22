@@ -782,14 +782,20 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 
 <!-- Botão flutuante: só aparece quando nenhum outro botão de WhatsApp está na tela -->
 <style>
-.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 16px;border-radius:2px;background:var(--noite);color:var(--luar);text-decoration:none;
-  box-shadow:0 18px 40px rgba(20,21,24,.35),0 0 0 1px rgba(243,242,239,.16);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
-  opacity:0;transform:translate3d(0,20px,0);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
+  background:var(--noite);color:var(--luar);text-decoration:none;box-shadow:0 18px 40px rgba(20,21,24,.35),0 0 0 1px rgba(243,242,239,.18);
+  opacity:0;transform:translate3d(0,16px,0) scale(.9);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease),background .4s var(--ease)}
 .float.show{opacity:1;transform:none;pointer-events:auto}
-.float svg{width:20px;height:20px}
+.float svg{width:28px;height:28px;stroke-width:1.2}
+.float::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--prata);opacity:0;animation:halo 6s var(--ease) infinite 2s}
+@keyframes halo{0%{opacity:.6;transform:scale(1)}40%,100%{opacity:0;transform:scale(1.45)}}
+.float .tip{position:absolute;right:calc(100% + 12px);top:50%;padding:9px 14px;border-radius:2px;background:var(--noite);color:var(--luar);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;white-space:nowrap;
+  opacity:0;transform:translate(8px,-50%);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.float.inv{background:var(--luar);color:var(--noite);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+@media (hover:hover){.float:hover{background:var(--grafite);color:var(--luar)}.float:hover .tip{opacity:1;transform:translate(0,-50%)}}
 </style>
 <a class="float" id="float" data-wa="flutuante" href="https://wa.me/" aria-label="Conversar com a Lunæ no WhatsApp">
-  <svg class="i" aria-hidden="true"><use href="#i-whats"/></svg>conversar
+  <svg class="i" aria-hidden="true"><use href="#i-whats"/></svg><span class="tip" aria-hidden="true">conversar</span>
 </a>
 
 <script>
@@ -997,8 +1003,8 @@ $$('[data-count]').forEach(el => cio.observe(el));
 
 /* Botão flutuante some quando outro botão de WhatsApp está visível */
 const float = $('#float'); let ctaVisible = 0, pastHero = false;
-const fio = new IntersectionObserver(es => es.forEach(e => { ctaVisible += e.isIntersecting ? 1 : (e.target._seen ? -1 : 0); e.target._seen = e.isIntersecting; }), { threshold: .2 });
-$$('.btn[data-wa]').forEach(el => { if (!el.closest('.nav')) fio.observe(el); });
+let footVisible = false;
+const fio = new IntersectionObserver(es => { footVisible = es[0].isIntersecting; float.classList.toggle('show', pastHero && !footVisible); }, { threshold: .05 });
 fio.observe($('footer'));
 
 /* ===== Rolagem ===== */
@@ -1014,10 +1020,11 @@ function frame() {
   const p = clamp((y - Math.max(0, hh - H)) / H);
   if (!reduce) { heroIn.style.transform = `scale(${1 - p * .06}) translate3d(0,${p * 36}px,0)`; heroIn.style.opacity = 1 - p * .7; }
   const overDark = darkSecs.some(s => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
-  const past = y > hh - 60; pastHero = past;
+  const past = y > hh - 60; pastHero = y > 160;
   nav.classList.toggle('bg', y > 24);
   nav.classList.toggle('on-dark', overDark);
-  float.classList.toggle('show', past && ctaVisible <= 0);
+  float.classList.toggle('show', y > 160 && !footVisible);
+  const fy = H - 50; float.classList.toggle('inv', darkSecs.some(s => { const r = s.getBoundingClientRect(); return r.top <= fy && r.bottom > fy; }));
   if (reduce) return;
   par.forEach(el => { if (y < hh * 1.2) el.style.translate = `0 ${(y * +el.dataset.speed).toFixed(1)}px`; });
   inner.forEach(img => { const r = img.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
@@ -1077,7 +1084,7 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener('resize', () => { fitHero(); frame(); });
 new ResizeObserver(fitHero).observe(hero);
 fitHero(); frame();
-setInterval(() => float.classList.toggle('show', pastHero && ctaVisible <= 0), 400);
+
 
 /* ===== Simulação de atendimento no WhatsApp ===== */
 const chat = $('#chat'), status = $('#waStatus'), steps = $$('#steps li'), n1 = $('#notif1'), n2 = $('#notif2');
