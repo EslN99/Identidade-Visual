@@ -43,6 +43,8 @@ p{margin:0}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 :focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .nowrap{white-space:nowrap}
+.gallery img,.track-x img{filter:grayscale(1) contrast(1.08);transition:filter 1.2s var(--ease)}
+@media (hover:hover){.gallery figure:hover img,.track-x figure:hover img{filter:grayscale(0) contrast(1)}}
 svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Grão de filme: só no fundo, deriva lenta */
@@ -651,7 +653,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
         <p class="label" style="color:var(--prata)">para quem é</p>
         <h2 id="h-pf">para especialistas que querem tempo para cuidar</h2>
         <p>Médicos com RQE e agenda estabelecida, que pedem um atendimento à altura do seu trabalho.</p>
-        <ul class="tags"><li>reumatologia</li><li>nefrologia</li><li>urologia</li><li>ginecologia</li><li>cardiologia</li><li>endocrinologia</li></ul>
+        <ul class="tags"><li>reumatologia</li><li>nefrologia</li><li>urologia</li><li>ginecologia</li><li>cardiologia</li><li>endocrinologia</li><li>e outras especialidades</li></ul>
       </div>
       <div>
         <ul class="checks">
@@ -694,11 +696,12 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
     </div>
     <div class="list rv" style="--i:1">
       <details class="qa"><summary>A Lunæ substitui a minha secretária?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Pode substituir no consultório solo ou complementar a recepção da clínica. O formato é desenhado com você, de acordo com a sua rotina.</p></details>
+      <details class="qa"><summary>Vou precisar de um novo celular?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Não. Todo o atendimento é feito de forma remota, sem precisar de um celular novo para o consultório.</p></details>
       <details class="qa"><summary>O atendimento é feito por pessoas?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Sim. Cada conversa é conduzida por uma pessoa da equipe Lunæ, com método e no tom do seu consultório.</p></details>
       <details class="qa"><summary>Como funciona o começo?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Primeiro entendemos a sua rotina, o seu paciente e a forma de falar do consultório. Depois definimos com você o roteiro de atendimento e as regras da agenda. Só então a equipe assume.</p></details>
       <details class="qa"><summary>Como acompanho os atendimentos?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Você recebe relatórios semanais e mensais com os contatos recebidos, os motivos de cada conversa, as consultas agendadas e o que ajustar.</p></details>
       <details class="qa"><summary>Como ficam o sigilo e os dados dos pacientes?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Cada informação é tratada com discrição, de acordo com a LGPD, e usada apenas para o atendimento do seu consultório.</p></details>
-      <details class="qa"><summary>Quais especialidades vocês atendem?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Especialistas com RQE, principalmente reumatologia, nefrologia, urologia, ginecologia, cardiologia e endocrinologia.</p></details>
+      <details class="qa"><summary>Quais especialidades vocês atendem?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Especialistas com RQE, como reumatologia, nefrologia, urologia, ginecologia, cardiologia, endocrinologia e outras especialidades.</p></details>
       <details class="qa"><summary>Quanto custa?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">O investimento depende do volume de atendimentos e da rotina do consultório. Conte como está a sua agenda e apresentamos uma proposta.</p></details>
     </div>
   </div>
