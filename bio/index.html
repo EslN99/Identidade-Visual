@@ -99,6 +99,8 @@ body{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.55;-we
 .dep .hd b{font-weight:400;color:var(--noite)}
 .tl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 18px;margin:0 -2px;align-items:flex-start;overscroll-behavior-x:contain}
 .tl::-webkit-scrollbar{display:none}
+.tl{cursor:grab}.tl.drag{cursor:grabbing;scroll-snap-type:none}.tl.drag *{user-select:none}
+.tc img{-webkit-user-drag:none;pointer-events:none}
 .tc{flex:0 0 88%;scroll-snap-align:start;margin:0;padding:22px 20px 18px;background:rgba(243,242,239,.8);border:1px solid var(--nevoa);border-radius:2px}
 .tc figcaption{display:flex;align-items:center;gap:14px;margin-bottom:16px;min-height:72px}
 .tc img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.06);box-shadow:0 0 0 1px var(--nevoa),0 0 0 5px rgba(243,242,239,.9),0 0 0 6px var(--prata)}
@@ -117,7 +119,7 @@ body{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.55;-we
 .dots i.on{background:var(--noite);transform:scale(1.3)}
 </style>
   <section class="dep fade" style="--i:9" aria-label="Depoimentos">
-    <div class="hd"><p>depoimentos</p><span aria-live="polite"><b id="dNow">01</b> / <span id="dAll">06</span></span></div>
+    <div class="hd"><p>depoimentos</p></div>
     <div class="tl" id="tl">
       <figure class="tc">
         <figcaption><img src="img/depo_paula_rocha.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Paula Rocha</b><small>dermatologia</small></span></figcaption>
@@ -202,9 +204,8 @@ function loop(t) { draw(t); if (!reduce) requestAnimationFrame(loop); }
 build(); requestAnimationFrame(loop);
 /* Depoimentos: mesmo tamanho, "ler completo", contador e pontos */
 {
-  const tl = document.getElementById('tl'), cs = [...tl.children], dots = document.getElementById('dots'), now = document.getElementById('dNow');
+  const tl = document.getElementById('tl'), cs = [...tl.children], dots = document.getElementById('dots');
   const pad = n => String(n).padStart(2, '0');
-  document.getElementById('dAll').textContent = pad(cs.length);
   cs.forEach((c, i) => {
     const d = document.createElement('i'); dots.appendChild(d);
     const q = c.querySelector('blockquote'), b = document.createElement('button');
@@ -218,10 +219,30 @@ build(); requestAnimationFrame(loop);
   const fit = () => cs.forEach(c => { if (c.classList.contains('open')) return; const q = c.querySelector('blockquote'); q.style.height = ''; c.classList.toggle('fits', q.scrollHeight <= q.clientHeight + 2); });
   const upd = () => { const w = cs[0].offsetWidth + 12, i = Math.min(cs.length - 1, Math.round(tl.scrollLeft / w));
     const last = tl.scrollLeft >= tl.scrollWidth - tl.clientWidth - 4, k = last ? cs.length - 1 : i;
-    now.textContent = pad(k + 1); [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k)); };
+    [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k)); };
   tl.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
   addEventListener('resize', () => { fit(); upd(); }); document.fonts && document.fonts.ready.then(fit);
   fit(); upd();
+  const TL = tl, GAP = 12, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* arrastar com o mouse; no toque, o deslize nativo já funciona */
+  let down = false, sx = 0, sl = 0, mv = 0;
+  TL.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; mv = 0; sx = e.clientX; sl = TL.scrollLeft; TL.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (!down) return; mv = Math.abs(e.clientX - sx); TL.scrollLeft = sl - (e.clientX - sx); });
+  addEventListener('pointerup', () => { if (!down) return; down = false; TL.classList.remove('drag');
+    const w = TL.children[0].offsetWidth + GAP; TL.scrollTo({ left: Math.round(TL.scrollLeft / w) * w, behavior: 'smooth' }); });
+  TL.addEventListener('click', e => { if (mv > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  /* passa sozinho em loop; pausa enquanto a pessoa interage */
+  let hold = 0, vis = false;
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .4 }).observe(TL);
+  const pause = ms => { hold = Date.now() + ms; };
+  ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(ev => TL.addEventListener(ev, () => pause(9000), { passive: true }));
+  TL.addEventListener('mouseenter', () => pause(1e9)); TL.addEventListener('mouseleave', () => pause(3000));
+  if (!reduce) setInterval(() => {
+    if (!vis || Date.now() < hold || document.hidden || TL.querySelector('.open')) return;
+    const max = TL.scrollWidth - TL.clientWidth, w = TL.children[0].offsetWidth + GAP;
+    TL.scrollTo({ left: TL.scrollLeft >= max - 4 ? 0 : Math.min(max, (Math.round(TL.scrollLeft / w) + 1) * w), behavior: 'smooth' });
+  }, 5500);
 }
 
 new ResizeObserver(() => { build(); draw(performance.now()); }).observe(cv);
