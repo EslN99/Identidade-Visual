@@ -387,7 +387,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
     <div class="phone-area" id="phoneArea">
       <div class="phone-stage">
         <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
-        <div class="iphone" role="img" aria-label="Simulação de conversa no WhatsApp: a paciente Maria marca e confirma uma consulta com a Dra. Paula, atendida pela equipe Lunæ.">
+        <div class="iphone" role="img" aria-label="Simulação de conversa no WhatsApp: a paciente Maria marca e confirma uma consulta com a Dra. Helena, atendida pela equipe Lunæ.">
           <div class="screen" aria-hidden="true">
             <div class="island"></div>
             <div class="sbar"><span>9:41</span><span class="ico">
@@ -398,7 +398,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
             <div class="wa-head">
               <svg class="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <div class="av"><svg viewBox="0 0 40 28" style="width:20px;height:14px;margin-top:3px"><path d="M27.30,-9.54 A19,19 0 1 0 27.30,25.54 A18.05,18.05 0 1 1 27.30,-9.54 Z" fill="#F3F2EF" transform="rotate(-90 20 8)"/></svg></div>
-              <div class="who"><b>Consultório Dra. Paula</b><span id="waStatus">online</span></div>
+              <div class="who"><b>Consultório Dra. Helena</b><span id="waStatus">online</span></div>
               <div class="tools"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></div>
             </div>
             <div class="chat" id="chat"><div class="sp"></div></div>
@@ -595,36 +595,154 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
   <div class="wrap cap label"><span>rotina lunæ · luz natural</span><span class="hint"><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5h26M5 1L1 5l4 4M23 1l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>arraste para ver</span></div>
 </section>
 
-<!-- DEPOIMENTOS -->
+<!-- DEPOIMENTOS: para incluir outro, duplique um <figure class="tcard"> -->
 <style>
-.depo{padding:var(--sec) 0}
-.depo .model{display:inline-block;margin-top:16px;padding:6px 10px;border:1px dashed var(--prata);color:var(--grafite)}
-.qgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.quote{position:relative;display:flex;flex-direction:column;padding:32px 24px 28px;background:var(--luar);border:1px solid var(--nevoa);border-radius:2px}
-.quote::before{content:"\201C";font-family:var(--serif);font-size:72px;line-height:.6;color:var(--nevoa);margin-bottom:16px}
-.quote blockquote{margin:0 0 28px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:22px;line-height:1.35;color:var(--noite)}
-.quote .who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px;border-top:1px solid var(--nevoa)}
-.quote .av{width:44px;height:44px;border-radius:50%;background:var(--linho);border:1px solid var(--nevoa);display:grid;place-items:center;color:var(--prata)}
-.quote .av svg{width:22px;height:22px}
-.quote .who b{display:block;font-weight:400;font-size:15px}
-.quote .who span{font-size:13px;color:var(--grafite)}
-@media (min-width:768px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1024px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.quote{padding:40px 32px 32px}}
+.depo{padding:var(--sec) 0;overflow:hidden}
+.tlist{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:8px var(--pad) 40px;margin:0 calc(var(--pad)*-1);scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.tlist::-webkit-scrollbar{display:none}
+.tlist.drag{cursor:grabbing;scroll-snap-type:none}
+.tlist.drag *{user-select:none}
+.tlist .tcard{flex:0 0 min(86vw,440px);scroll-snap-align:start;align-content:start}
+.tnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+.tnav .count{font-family:var(--serif);font-size:20px;color:var(--grafite)}
+.tnav .count b{font-weight:400;color:var(--noite)}
+.tnav .bar{flex:1;height:1px;background:var(--nevoa);position:relative;overflow:hidden;max-width:420px}
+.tnav .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--noite);transition:width .6s var(--ease),transform .6s var(--ease)}
+.tnav .arrows{display:flex;gap:8px}
+.tnav button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--grafite);background:transparent;color:var(--noite);cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease),opacity .4s}
+.tnav button:hover{background:var(--noite);color:var(--luar)}
+.tnav button:disabled{opacity:.3;pointer-events:none}
+.tnav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tcard{position:relative;margin:0;display:grid;gap:28px;padding:32px 24px;background:var(--luar);border:1px solid var(--nevoa);border-radius:2px;box-shadow:0 30px 70px rgba(20,21,24,.08);
+  transition:transform .9s var(--ease),box-shadow .9s var(--ease)}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tcard .who{display:flex;align-items:center;gap:18px}
+.tcard .ph{position:relative;width:92px;height:92px;flex:none}
+.tcard .ph img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.06);transform:scale(.85);opacity:0;transition:filter 1.2s var(--ease),transform 1.2s var(--ease) .3s,opacity 1.2s var(--ease) .3s}
+.tcard .ph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tcard .ph .ring{fill:none;stroke:var(--prata);stroke-width:1;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 2.4s var(--ease) .2s;transform:rotate(-90deg);transform-origin:50% 50%}
+.tcard .ph .orb{transform-origin:50% 50%;animation:spin 26s linear infinite;opacity:0;transition:opacity 1s .2s}
+.tcard .ph .orb circle{fill:var(--noite)}
+.tcard.in .ph img{opacity:1;transform:none}
+.tcard.in .ph .ring{stroke-dashoffset:0}
+.tcard.in .ph .orb{opacity:1}
+@media (hover:hover){.tcard:hover .ph img{filter:none}}
+.tcard .who b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.tcard .who span{display:block;margin-top:6px}
+.tcard .mk{font-family:var(--serif);font-size:88px;line-height:.5;height:36px;color:var(--nevoa);transform:translateY(20px);opacity:0;transition:transform 1.2s var(--ease) .4s,opacity 1.2s var(--ease) .4s}
+.tcard.in .mk{transform:none;opacity:1}
+.tcard blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.45;color:var(--grafite)}
+.tcard blockquote .w{opacity:.08;transition:opacity .7s var(--ease);transition-delay:calc(var(--k)*22ms + .5s)}
+.tcard.in blockquote .w{opacity:1}
+.tlist .tcard:nth-child(even) .ph .orb{animation-direction:reverse}
+.tcard mark{background:none;color:var(--noite);font-style:italic;background-image:linear-gradient(var(--linho),var(--linho));background-repeat:no-repeat;background-size:0 38%;background-position:0 88%;transition:background-size 1.6s var(--ease) 3s}
+.tcard.in mark{background-size:100% 38%}
+.tcard .src{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--prata)}
+.tcard .src svg{width:18px;height:18px}
+@media (min-width:768px){.tcard{padding:48px}.tcard blockquote{font-size:23px}}
+@media (min-width:1024px){
+  .tlist .tcard{flex-basis:calc((100% - 32px) / 2.6)}
+  .tcard{align-content:start;gap:24px;padding:44px 40px}
+  .tcard .who{flex-direction:column;align-items:flex-start;gap:16px}
+  .tcard .ph{width:104px;height:104px}
+  .tcard .ph img{inset:11px;width:calc(100% - 22px);height:calc(100% - 22px)}
+  .tcard blockquote{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.tcard .ph img,.tcard .mk,.tcard blockquote .w{opacity:1;transform:none}.tcard .ph .ring{stroke-dashoffset:0}.tcard mark{background-size:100% 38%}}
 </style>
 <section class="sheet linho depo" id="depoimentos" aria-labelledby="h-depo">
   <div class="wrap">
     <div class="sec-head">
       <p class="label muted rv">depoimentos</p>
       <h2 id="h-depo" class="rv" style="--i:1">quem confia a agenda à Lunæ</h2>
-      <p class="label model rv" style="--i:2">modelo · substituir por depoimentos reais e autorizados</p>
     </div>
-    <div class="qgrid">
-      <figure class="quote rv" style="margin:0"><blockquote>Espaço para o depoimento de um médico atendido pela Lunæ, com autorização para publicação.</blockquote>
-        <figcaption class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#i-medico"/></svg></span><span><b>Nome do médico</b><span>Especialidade · cidade</span></span></figcaption></figure>
-      <figure class="quote rv" style="--i:1;margin:0"><blockquote>Espaço para o depoimento de um médico atendido pela Lunæ, com autorização para publicação.</blockquote>
-        <figcaption class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#i-medico"/></svg></span><span><b>Nome do médico</b><span>Especialidade · cidade</span></span></figcaption></figure>
-      <figure class="quote rv" style="--i:2;margin:0"><blockquote>Espaço para o depoimento de um médico atendido pela Lunæ, com autorização para publicação.</blockquote>
-        <figcaption class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#i-medico"/></svg></span><span><b>Nome do médico</b><span>Especialidade · cidade</span></span></figcaption></figure>
+    <div class="tlist" id="tlist" tabindex="0" aria-label="Depoimentos. Use as setas para passar.">
+      <figure class="tcard rv" style="--i:0">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_paula_rocha.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dra. Paula Rocha</b><span class="label muted">dermatologia</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>Sou médica dermatologista e há 2 anos contratei a Ana para ser a secretária remota da clínica. Durante esses anos posso afirmar, com convicção, que ela se mostrou muito dedicada, eficiente, interessada em aprender, flexível com mudanças, responde rápido as mensagens (minhas e dos meus pacientes), tem um bom gerenciamento de conflitos e uma comunicação clara e correta com os pacientes. Com certeza, <mark>o trabalho dela contribui substancialmente para a venda dos meus serviços e para a fidelização dos meus pacientes.</mark> Recomendadíssima!</blockquote>
+        </div>
+      </figure>
+      <figure class="tcard rv">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_israel_guilharde.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dr. Israel Guilharde</b><span class="label muted">cardiologia</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>Ana e sua equipe foram uma peça fundamental na evolução do meu consultório. <mark>Hoje minha taxa de vacância e ausências beiram a zero.</mark> São raríssimas as ocorrências, sempre com explicações plausíveis. A comunicação com os pacientes é ágil, cortês e assertiva. Ana é excelente no que faz.</blockquote>
+        </div>
+      </figure>
+      <figure class="tcard rv">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_mariana_ortega.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dra. Mariana Ortega Perez</b><span class="label muted">reumatologia</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>Tenho uma experiência muito positiva com o trabalho da Ana. Ela é uma profissional muito organizada, proativa e comprometida. Destaco sua cordialidade, empatia e atenção no atendimento aos pacientes, sempre conduzido com profissionalismo e cuidado. <mark>Sua capacidade de antecipar demandas e manter uma comunicação clara e eficiente faz toda a diferença na rotina do consultório.</mark></blockquote>
+        </div>
+      </figure>
+      <figure class="tcard rv">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_thais_parreira.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dra. Thais Parreira</b><span class="label muted">nutrição infantil</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>Ana é uma profissional que se destaca pela competência, organização e excelência no atendimento. À frente da agenda do meu consultório, ela conduz os agendamentos, a emissão de recibos, a parte organizacional e administração da captação de novos pacientes, além de manter um ótimo relacionamento com todos os meus pacientes recorrentes, tudo com responsabilidade, cordialidade e muita eficiência. <mark>Destaco especialmente sua habilidade de comunicação e conversão de pacientes</mark>, aliada à sensibilidade para compreender as necessidades de cada um e transmitir confiança. É uma profissional proativa, comprometida e confiável, cuja atuação contribui diretamente para a qualidade do atendimento e o bom funcionamento do consultório. Tenho grande satisfação em recomendar Ana e seu trabalho, com confiança e admiração.</blockquote>
+        </div>
+      </figure>
+      <figure class="tcard rv">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_adrielle_cardoso.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dra. Adrielle Cardoso</b><span class="label muted">nefrologia</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>Ter uma secretária como a Ana é maravilhoso! Há cerca de 03 anos começamos a nossa parceria, e a nossa relação é muito boa. Entre as principais qualidades dela, destaco a empatia e a organização. <mark>Julgo essencial a secretária que sabe ouvir o paciente com atenção, compreendendo a real necessidade</mark> e contribuindo para uma entrega adequada do que realmente o paciente precisa. Outros pontos fortes são também a agilidade, bom senso e educação.</blockquote>
+        </div>
+      </figure>
+      <figure class="tcard rv">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_marielle.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dra. Marielle</b><span class="label muted">endocrinologia</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>O trabalho da Ana faz toda a diferença na organização e no funcionamento do meu consultório. Além de cuidar da agenda, das demandas dos pacientes e da emissão de notas fiscais, <mark>ela atua de forma muito proativa no resgate de pacientes antigos e no acompanhamento de novos leads.</mark> Um dos grandes diferenciais é a agilidade nas respostas, sempre com eficiência e atenção, o que melhora muito a experiência dos pacientes e facilita minha rotina.</blockquote>
+        </div>
+      </figure>
+    </div>
+    <div class="tnav rv">
+      <span class="count" aria-live="polite"><b id="tNow">01</b> / <span id="tAll">05</span></span>
+      <span class="bar" aria-hidden="true"><i id="tBar"></i></span>
+      <span class="arrows">
+        <button type="button" id="tPrev" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24"><path d="M19.5 12H4M9.5 6.5L4 12l5.5 5.5"/></svg></button>
+        <button type="button" id="tNext" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24"><path d="M4 12h15.5M14 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+      </span>
     </div>
   </div>
 </section>
@@ -636,8 +754,13 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 .perfil-card > div:not(.glow){position:relative}
 .perfil-card h2{font-size:clamp(32px,8vw,52px);margin:14px 0 18px}
 .perfil-card p{color:var(--nevoa);max-width:32em}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
-.tags li{border:1px solid rgba(142,146,153,.5);padding:8px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa)}
+.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:28px 0 0;padding:0;list-style:none;max-width:520px}
+.tags li{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags li.more{grid-column:1/-1}
+@media (max-width:379px){.tags li{letter-spacing:.06em;padding:8px 6px}}
+@media (min-width:640px){.tags{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tags li.out{opacity:0;filter:blur(3px)}
+.tags li{transition:opacity 1.4s var(--ease),filter 1.4s var(--ease);border:1px solid rgba(142,146,153,.5);padding:8px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa)}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .checks li{display:flex;gap:14px;align-items:flex-start;color:var(--nevoa);font-size:15px}
 .checks svg{width:20px;height:20px;margin-top:2px;color:var(--luar)}
@@ -653,7 +776,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
         <p class="label" style="color:var(--prata)">para quem é</p>
         <h2 id="h-pf">para especialistas que querem tempo para cuidar</h2>
         <p>Médicos com RQE e agenda estabelecida, que pedem um atendimento à altura do seu trabalho.</p>
-        <ul class="tags"><li>reumatologia</li><li>nefrologia</li><li>urologia</li><li>ginecologia</li><li>cardiologia</li><li>endocrinologia</li><li>e outras especialidades</li></ul>
+        <ul class="tags" id="specs" aria-label="Especialidades atendidas"><li>reumatologia</li><li>nefrologia</li><li>urologia</li><li>ginecologia</li><li>cardiologia</li><li>endocrinologia</li><li class="more">e outras especialidades</li></ul>
       </div>
       <div>
         <ul class="checks">
@@ -701,7 +824,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
       <details class="qa"><summary>Como funciona o começo?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Primeiro entendemos a sua rotina, o seu paciente e a forma de falar do consultório. Depois definimos com você o roteiro de atendimento e as regras da agenda. Só então a equipe assume.</p></details>
       <details class="qa"><summary>Como acompanho os atendimentos?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Você recebe relatórios semanais e mensais com os contatos recebidos, os motivos de cada conversa, as consultas agendadas e o que ajustar.</p></details>
       <details class="qa"><summary>Como ficam o sigilo e os dados dos pacientes?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Cada informação é tratada com discrição, de acordo com a LGPD, e usada apenas para o atendimento do seu consultório.</p></details>
-      <details class="qa"><summary>Quais especialidades vocês atendem?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Especialistas com RQE, como reumatologia, nefrologia, urologia, ginecologia, cardiologia, endocrinologia e outras especialidades.</p></details>
+      <details class="qa"><summary>Quais especialidades vocês atendem?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">Especialistas com RQE, como reumatologia, nefrologia, urologia, ginecologia, cardiologia, endocrinologia, geriatria, angiologia, dermatologia, pediatria, cirurgia e nutrição, entre outras.</p></details>
       <details class="qa"><summary>Quanto custa?<span class="t"><svg class="i p" aria-hidden="true"><use href="#i-abrir"/></svg><svg class="i m" aria-hidden="true"><use href="#i-recolher"/></svg></span></summary><p class="a">O investimento depende do volume de atendimentos e da rotina do consultório. Conte como está a sua agenda e apresentamos uma proposta.</p></details>
     </div>
   </div>
@@ -959,6 +1082,64 @@ const big = $('[data-words]');
 big.innerHTML = big.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 const words = [...big.querySelectorAll('.w')];
 
+/* Especialidades: trocam devagar, uma por vez, esmaecendo e reaparecendo */
+{
+  const ALL = ['reumatologia','nefrologia','urologia','ginecologia','cardiologia','endocrinologia','geriatria','nutrição','angiologia','dermatologia','cirurgia','pediatria'];
+  const slots = $$('#specs li:not(.more)');
+  if (!reduce && slots.length) {
+    let next = slots.length, slot = 0, vis = false;
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe($('#specs'));
+    setInterval(() => {
+      if (!vis) return;
+      const li = slots[slot], shown = slots.map(x => x.textContent);
+      while (shown.includes(ALL[next % ALL.length])) next++;
+      const word = ALL[next++ % ALL.length];
+      li.classList.add('out');
+      setTimeout(() => { li.textContent = word; li.classList.remove('out'); }, 1400);
+      slot = (slot + 1) % slots.length;
+    }, 2600);
+  }
+}
+
+/* Carrossel de depoimentos: setas, arraste, teclado e contador */
+{
+  const tl = $('#tlist'), cs = [...tl.children], now = $('#tNow'), bar = $('#tBar'), pv = $('#tPrev'), nx = $('#tNext');
+  const pad = n => String(n).padStart(2, '0');
+  $('#tAll').textContent = pad(cs.length);
+  const step = () => cs[0].offsetWidth + 16;
+  const idx = () => Math.round(tl.scrollLeft / step());
+  function upd() {
+    const max = tl.scrollWidth - tl.clientWidth, i = Math.min(cs.length - 1, idx());
+    const last = tl.scrollLeft >= max - 4;
+    now.textContent = pad(last ? cs.length : i + 1);
+    const vis = Math.max(1, Math.round(tl.clientWidth / step()));
+    bar.style.width = (100 * Math.min(1, vis / cs.length)) + '%';
+    bar.style.transform = `translateX(${max ? (tl.scrollLeft / max) * (100 / Math.min(1, vis / cs.length) - 100) : 0}%)`;
+    pv.disabled = tl.scrollLeft <= 4; nx.disabled = last;
+  }
+  const go = d => tl.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' });
+  pv.addEventListener('click', () => go(-1)); nx.addEventListener('click', () => go(1));
+  tl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  tl.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+  addEventListener('resize', upd); upd();
+  // arrastar com o mouse (no toque, o deslize nativo já funciona)
+  let down = false, sx = 0, sl = 0, mv = 0;
+  tl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; mv = 0; sx = e.clientX; sl = tl.scrollLeft; tl.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (!down) return; mv = Math.abs(e.clientX - sx); tl.scrollLeft = sl - (e.clientX - sx); });
+  addEventListener('pointerup', () => { if (!down) return; down = false; tl.classList.remove('drag');
+    const i = Math.round(tl.scrollLeft / step()); tl.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' }); });
+  tl.addEventListener('click', e => { if (mv > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
+
+/* Depoimentos: palavras acendem em sequência */
+$$('[data-depo]').forEach(q => { let k = 0;
+  const walk = n => { [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment();
+      c.nodeValue.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const sp = document.createElement('span'); sp.className = 'w'; sp.style.setProperty('--k', k++); sp.textContent = t; f.appendChild(sp); } });
+      c.replaceWith(f); }
+    else walk(c); }); };
+  walk(q); });
+
 /* Sem palavras viúvas, sem estourar a largura:
    a última palavra se prende à anterior só se a linha ainda couber; se não couber, volta ao normal */
 const WID = $$('h1,h2,h3,p,li,.num span,.kpi span,.bl span').filter(el => !el.closest('.screen,.nav,.sig'));
@@ -1090,14 +1271,14 @@ fitHero(); frame();
 const chat = $('#chat'), status = $('#waStatus'), steps = $$('#steps li'), n1 = $('#notif1'), n2 = $('#notif2');
 const SCRIPT = [
   { t: 'day', x: 'terça' },
-  { t: 'out', x: 'Boa tarde! Queria saber sobre consulta com a Dra. Paula.', h: '14:02' },
-  { t: 'in', x: 'Boa tarde, Maria! Tudo bem? Aqui é a Júlia, da equipe da Dra. Paula. Obrigada por entrar em contato.', h: '14:03', s: 1 },
-  { t: 'in', x: 'Como você conheceu a Dra. Paula?', h: '14:03' },
+  { t: 'out', x: 'Boa tarde! Queria saber sobre consulta com a Dra. Helena.', h: '14:02' },
+  { t: 'in', x: 'Boa tarde, Maria! Tudo bem? Aqui é a Júlia, da equipe da Dra. Helena. Obrigada por entrar em contato.', h: '14:03', s: 1 },
+  { t: 'in', x: 'Como você conheceu a Dra. Helena?', h: '14:03' },
   { t: 'out', x: 'Por indicação de uma amiga, que se trata com ela.', h: '14:04' },
-  { t: 'in', x: 'Que bom! Me conta um pouco: o que te levou a procurar a Dra. Paula?', h: '14:05' },
+  { t: 'in', x: 'Que bom! Me conta um pouco: o que te levou a procurar a Dra. Helena?', h: '14:05' },
   { t: 'out', x: 'Tenho sentido muita dor nas mãos, principalmente de manhã. Já faz uns meses.', h: '14:06' },
   { t: 'in', x: 'Imagino o quanto isso pesa na sua rotina.', h: '14:07' },
-  { t: 'in', x: 'A Dra. Paula acompanha muitos casos assim. A primeira consulta dura cerca de uma hora, justamente para entender tudo com calma.', h: '14:07' },
+  { t: 'in', x: 'A Dra. Helena acompanha muitos casos assim. A primeira consulta dura cerca de uma hora, justamente para entender tudo com calma.', h: '14:07' },
   { t: 'out', x: 'Vou conversar em casa e te falo.', h: '14:09' },
   { t: 'in', x: 'Claro, fique à vontade. Estou por aqui.', h: '14:09' },
   { t: 'day', x: 'quarta' },
@@ -1106,7 +1287,7 @@ const SCRIPT = [
   { t: 'in', x: 'Se quiser, posso te explicar os valores e as formas de pagamento.', h: '10:16' },
   { t: 'out', x: 'Bom dia! Quero sim, obrigada por lembrar.', h: '10:31', n: n1 },
   { t: 'in', x: 'Imagina. A consulta é R$\u00a0800 e pode ser no Pix ou no cartão.', h: '10:32', s: 3 },
-  { t: 'in', x: 'A Dra. Paula tem quinta, às 14h, ou sexta, às 9h. Algum fica bom para você?', h: '10:32' },
+  { t: 'in', x: 'A Dra. Helena tem quinta, às 14h, ou sexta, às 9h. Algum fica bom para você?', h: '10:32' },
   { t: 'out', x: 'Quinta, às 14h, é perfeito.', h: '10:34' },
   { t: 'in', x: 'Reservado, Maria. Na véspera eu te lembro por aqui.', h: '10:35', n: n2 },
   { t: 'in', x: 'Qualquer coisa, é só me chamar. Vamos cuidar de você.', h: '10:35' }
