@@ -602,7 +602,17 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 .tlist::-webkit-scrollbar{display:none}
 .tlist.drag{cursor:grabbing;scroll-snap-type:none}
 .tlist.drag *{user-select:none}
+.tlist{align-items:flex-start}
 .tlist .tcard{flex:0 0 min(86vw,440px);scroll-snap-align:start;align-content:start}
+.tcard blockquote{--lines:8;height:calc(var(--lines) * 1.45em);overflow:hidden;transition:height .9s var(--ease);
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 2.6em),transparent);mask-image:linear-gradient(#000 calc(100% - 2.6em),transparent)}
+.tcard.fits blockquote,.tcard.open blockquote{-webkit-mask-image:none;mask-image:none}
+.tcard .more{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;padding:0;background:none;border:0;border-bottom:1px solid var(--nevoa);
+  font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--noite);cursor:pointer;transition:border-color .4s var(--ease)}
+.tcard .more:hover{border-color:var(--noite)}
+.tcard .more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease)}
+.tcard.open .more svg{transform:rotate(180deg)}
+.tcard.fits .more{visibility:hidden}
 .tnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
 .tnav .count{font-family:var(--serif);font-size:20px;color:var(--grafite)}
 .tnav .count b{font-weight:400;color:var(--noite)}
@@ -1099,6 +1109,29 @@ const words = [...big.querySelectorAll('.w')];
       slot = (slot + 1) % slots.length;
     }, 2600);
   }
+}
+
+/* Depoimentos do mesmo tamanho; texto maior abre com "ler completo" */
+{
+  const cards = $$('.tcard');
+  cards.forEach(c => {
+    const q = c.querySelector('blockquote');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'more';
+    b.innerHTML = '<span>ler completo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+    b.setAttribute('aria-expanded', 'false');
+    q.after(b);
+    b.addEventListener('click', () => {
+      const open = !c.classList.contains('open');
+      if (open) { q.style.height = q.scrollHeight + 'px'; }
+      else { q.style.height = ''; c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+      c.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open); b.firstChild.textContent = open ? 'ler menos' : 'ler completo';
+    });
+  });
+  const fit = () => cards.forEach(c => { const q = c.querySelector('blockquote');
+    if (c.classList.contains('open')) { q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px'; return; }
+    q.style.height = ''; c.classList.toggle('fits', q.scrollHeight <= q.clientHeight + 2); });
+  fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
 }
 
 /* Carrossel de depoimentos: setas, arraste, teclado e contador */
