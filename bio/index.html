@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lunæ · links</title>
-<meta name="claude:search" content="Página de link da bio do Instagram da Lunæ, assessoria remota para consultórios médicos. Uma coluna estreita com a lua crescente em pontilhado se formando pelas fases, o logo e botões para WhatsApp, site, atendimento e dúvidas. Estilo editorial monocromático, parecido com um Linktree.">
+<meta name="claude:search" content="Página de link da bio do Instagram da Lunæ, assessoria remota para consultórios médicos. Uma coluna estreita com a lua crescente em pontilhado se formando pelas fases, o logo e botões para WhatsApp, site, atendimento e dúvidas, e um carrossel de depoimentos de médicos. Estilo editorial monocromático, parecido com um Linktree.">
 <meta name="description" content="Lunæ, assessoria remota para consultórios médicos. Fale com a gente pelo WhatsApp.">
 <meta name="theme-color" content="#F3F2EF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23141518'/%3E%3Cpath d='M9 17a11 11 0 0 0 22 0a10.2 10.2 0 0 1-22 0Z' fill='%23F3F2EF'/%3E%3C/svg%3E">
@@ -92,10 +92,66 @@ body{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.55;-we
   </ul>
 
 <style>
+.dep{width:100%;margin-top:48px;text-align:left}
+.dep .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.dep .hd p{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--grafite);margin:0}
+.dep .hd span{font-family:var(--serif);font-size:17px;color:var(--grafite)}
+.dep .hd b{font-weight:400;color:var(--noite)}
+.tl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 18px;margin:0 -2px;align-items:flex-start;overscroll-behavior-x:contain}
+.tl::-webkit-scrollbar{display:none}
+.tc{flex:0 0 88%;scroll-snap-align:start;margin:0;padding:22px 20px 18px;background:rgba(243,242,239,.8);border:1px solid var(--nevoa);border-radius:2px}
+.tc figcaption{display:flex;align-items:center;gap:14px;margin-bottom:16px;min-height:72px}
+.tc img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.06);box-shadow:0 0 0 1px var(--nevoa),0 0 0 5px rgba(243,242,239,.9),0 0 0 6px var(--prata)}
+.tc b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
+.tc small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--grafite);margin-top:4px}
+.tc blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:17.5px;line-height:1.45;color:var(--grafite);height:calc(6 * 1.45em);overflow:hidden;transition:height .8s var(--ease);
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 2.4em),transparent);mask-image:linear-gradient(#000 calc(100% - 2.4em),transparent)}
+.tc.fits blockquote,.tc.open blockquote{-webkit-mask-image:none;mask-image:none}
+.tc mark{background:none;color:var(--noite);font-style:italic}
+.tc .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0;background:none;border:0;border-bottom:1px solid var(--nevoa);font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--noite);cursor:pointer}
+.tc .more svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease)}
+.tc.open .more svg{transform:rotate(180deg)}
+.tc.fits .more{visibility:hidden}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--nevoa);transition:background .5s var(--ease),transform .5s var(--ease)}
+.dots i.on{background:var(--noite);transform:scale(1.3)}
+</style>
+  <section class="dep fade" style="--i:9" aria-label="Depoimentos">
+    <div class="hd"><p>depoimentos</p><span aria-live="polite"><b id="dNow">01</b> / <span id="dAll">06</span></span></div>
+    <div class="tl" id="tl">
+      <figure class="tc">
+        <figcaption><img src="img/depo_paula_rocha.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Paula Rocha</b><small>dermatologia</small></span></figcaption>
+        <blockquote>Sou médica dermatologista e há 2 anos contratei a Ana para ser a secretária remota da clínica. Durante esses anos posso afirmar, com convicção, que ela se mostrou muito dedicada, eficiente, interessada em aprender, flexível com mudanças, responde rápido as mensagens (minhas e dos meus pacientes), tem um bom gerenciamento de conflitos e uma comunicação clara e correta com os pacientes. Com certeza, <mark>o trabalho dela contribui substancialmente para a venda dos meus serviços e para a fidelização dos meus pacientes.</mark> Recomendadíssima!</blockquote>
+      </figure>
+      <figure class="tc">
+        <figcaption><img src="img/depo_israel_guilharde.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dr. Israel Guilharde</b><small>cardiologia</small></span></figcaption>
+        <blockquote>Ana e sua equipe foram uma peça fundamental na evolução do meu consultório. <mark>Hoje minha taxa de vacância e ausências beiram a zero.</mark> São raríssimas as ocorrências, sempre com explicações plausíveis. A comunicação com os pacientes é ágil, cortês e assertiva. Ana é excelente no que faz.</blockquote>
+      </figure>
+      <figure class="tc">
+        <figcaption><img src="img/depo_mariana_ortega.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Mariana Ortega Perez</b><small>reumatologia</small></span></figcaption>
+        <blockquote>Tenho uma experiência muito positiva com o trabalho da Ana. Ela é uma profissional muito organizada, proativa e comprometida. Destaco sua cordialidade, empatia e atenção no atendimento aos pacientes, sempre conduzido com profissionalismo e cuidado. <mark>Sua capacidade de antecipar demandas e manter uma comunicação clara e eficiente faz toda a diferença na rotina do consultório.</mark></blockquote>
+      </figure>
+      <figure class="tc">
+        <figcaption><img src="img/depo_thais_parreira.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Thais Parreira</b><small>nutrição infantil</small></span></figcaption>
+        <blockquote>Ana é uma profissional que se destaca pela competência, organização e excelência no atendimento. À frente da agenda do meu consultório, ela conduz os agendamentos, a emissão de recibos, a parte organizacional e administração da captação de novos pacientes, além de manter um ótimo relacionamento com todos os meus pacientes recorrentes, tudo com responsabilidade, cordialidade e muita eficiência. <mark>Destaco especialmente sua habilidade de comunicação e conversão de pacientes</mark>, aliada à sensibilidade para compreender as necessidades de cada um e transmitir confiança. É uma profissional proativa, comprometida e confiável, cuja atuação contribui diretamente para a qualidade do atendimento e o bom funcionamento do consultório. Tenho grande satisfação em recomendar Ana e seu trabalho, com confiança e admiração.</blockquote>
+      </figure>
+      <figure class="tc">
+        <figcaption><img src="img/depo_adrielle_cardoso.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Adrielle Cardoso</b><small>nefrologia</small></span></figcaption>
+        <blockquote>Ter uma secretária como a Ana é maravilhoso! Há cerca de 03 anos começamos a nossa parceria, e a nossa relação é muito boa. Entre as principais qualidades dela, destaco a empatia e a organização. <mark>Julgo essencial a secretária que sabe ouvir o paciente com atenção, compreendendo a real necessidade</mark> e contribuindo para uma entrega adequada do que realmente o paciente precisa. Outros pontos fortes são também a agilidade, bom senso e educação.</blockquote>
+      </figure>
+      <figure class="tc">
+        <figcaption><img src="img/depo_marielle.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Marielle</b><small>endocrinologia</small></span></figcaption>
+        <blockquote>O trabalho da Ana faz toda a diferença na organização e no funcionamento do meu consultório. Além de cuidar da agenda, das demandas dos pacientes e da emissão de notas fiscais, <mark>ela atua de forma muito proativa no resgate de pacientes antigos e no acompanhamento de novos leads.</mark> Um dos grandes diferenciais é a agilidade nas respostas, sempre com eficiência e atenção, o que melhora muito a experiência dos pacientes e facilita minha rotina.</blockquote>
+      </figure>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </section>
+
+<style>
 .foot{margin-top:40px;font-size:12px;color:var(--prata);line-height:1.6}
 .foot .q{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--grafite);max-width:22em;margin:0 auto 16px;text-wrap:balance}
 </style>
-  <footer class="foot fade" style="--i:9">
+  <footer class="foot fade" style="--i:10">
     <p class="q">Como a lua, que move as marés em silêncio, a Lunæ organiza a rotina sem aparecer.</p>
     <p>© <span id="ano">2026</span> Lunæ · assessoria remota para consultórios médicos</p>
   </footer>
@@ -144,6 +200,30 @@ function draw(t) {
 }
 function loop(t) { draw(t); if (!reduce) requestAnimationFrame(loop); }
 build(); requestAnimationFrame(loop);
+/* Depoimentos: mesmo tamanho, "ler completo", contador e pontos */
+{
+  const tl = document.getElementById('tl'), cs = [...tl.children], dots = document.getElementById('dots'), now = document.getElementById('dNow');
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('dAll').textContent = pad(cs.length);
+  cs.forEach((c, i) => {
+    const d = document.createElement('i'); dots.appendChild(d);
+    const q = c.querySelector('blockquote'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'more'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span>ler completo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+    q.after(b);
+    b.addEventListener('click', () => { const o = !c.classList.contains('open');
+      q.style.height = o ? q.scrollHeight + 'px' : ''; c.classList.toggle('open', o);
+      b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'ler menos' : 'ler completo'; });
+  });
+  const fit = () => cs.forEach(c => { if (c.classList.contains('open')) return; const q = c.querySelector('blockquote'); q.style.height = ''; c.classList.toggle('fits', q.scrollHeight <= q.clientHeight + 2); });
+  const upd = () => { const w = cs[0].offsetWidth + 12, i = Math.min(cs.length - 1, Math.round(tl.scrollLeft / w));
+    const last = tl.scrollLeft >= tl.scrollWidth - tl.clientWidth - 4, k = last ? cs.length - 1 : i;
+    now.textContent = pad(k + 1); [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k)); };
+  tl.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+  addEventListener('resize', () => { fit(); upd(); }); document.fonts && document.fonts.ready.then(fit);
+  fit(); upd();
+}
+
 new ResizeObserver(() => { build(); draw(performance.now()); }).observe(cv);
 }
 </script>
