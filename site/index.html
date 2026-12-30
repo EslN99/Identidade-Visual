@@ -639,6 +639,7 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
 @media (hover:hover){.tcard:hover .ph img{filter:none}}
 .tcard .who b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
 .tcard .who span{display:block;margin-top:6px}
+.tcard .who .label{overflow-wrap:anywhere}
 .tcard .mk{font-family:var(--serif);font-size:88px;line-height:.5;height:36px;color:var(--nevoa);transform:translateY(20px);opacity:0;transition:transform 1.2s var(--ease) .4s,opacity 1.2s var(--ease) .4s}
 .tcard.in .mk{transform:none;opacity:1}
 .tcard blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.45;color:var(--grafite)}
@@ -743,6 +744,32 @@ svg.ic,svg.i{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round
         <div>
           <div class="mk" aria-hidden="true">&ldquo;</div>
           <blockquote data-depo>O trabalho da Ana faz toda a diferença na organização e no funcionamento do meu consultório. Além de cuidar da agenda, das demandas dos pacientes e da emissão de notas fiscais, <mark>ela atua de forma muito proativa no resgate de pacientes antigos e no acompanhamento de novos leads.</mark> Um dos grandes diferenciais é a agilidade nas respostas, sempre com eficiência e atenção, o que melhora muito a experiência dos pacientes e facilita minha rotina.</blockquote>
+        </div>
+      </figure>
+      <figure class="tcard rv">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_raphael_sales.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dr. Raphael Sales Canêdo</b><span class="label muted">cirurgia geral e da parede abdominal</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>Recomendo muito o trabalho da Ana. Estamos juntos no consultório há quase 3 anos e nesse período sempre tive um serviço muito bem prestado por ela e toda sua equipe, sem que nenhuma solicitação deixasse de ser atendida no prazo adequado. A equipe é muito prestativa e está de prontidão para resolver as demandas burocráticas da clínica e atender nossos pacientes com muita educação e esmero. Nosso objetivo é ter um atendimento humanizado, efetivo e ágil, para que os pacientes consigam resolver seus problemas e dores de maneira eficiente e sem enfrentar grandes dificuldades burocráticas. <mark>A participação da Ana tem sido imprescindível para garantir que esse objetivo seja sempre cumprido.</mark> Nota 10/10.</blockquote>
+        </div>
+      </figure>
+      <figure class="tcard rv">
+        <figcaption class="who">
+          <span class="ph" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45"/><g class="orb"><circle cx="50" cy="5" r="2.2"/></g></svg>
+            <img src="img/depo_tassila_veloso.jpg" alt="" width="320" height="320" loading="lazy">
+          </span>
+          <span><b>Dra. Tassila Veloso</b><span class="label muted">geriatria</span></span>
+        </figcaption>
+        <div>
+          <div class="mk" aria-hidden="true">&ldquo;</div>
+          <blockquote data-depo>Ter a Ana como secretária é um privilégio! Uma profissional extremamente competente, organizada, proativa, responsável e de absoluta confiança. Como médica, <mark>valorizo muito a forma carinhosa, respeitosa e humanizada com que ela acolhe meus pacientes</mark>, além de toda a dedicação e eficiência na organização da minha rotina profissional. Ana é daquelas profissionais que fazem a diferença, que antecipam necessidades e desempenham seu trabalho com excelência e comprometimento. Sou muito grata pela nossa parceria e recomendo seu trabalho com toda a confiança e admiração!</blockquote>
         </div>
       </figure>
     </div>
@@ -1130,7 +1157,9 @@ const words = [...big.querySelectorAll('.w')];
   const fit = () => cards.forEach(c => { const q = c.querySelector('blockquote');
     if (c.classList.contains('open')) { q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px'; return; }
     q.style.height = ''; c.classList.toggle('fits', q.scrollHeight <= q.clientHeight + 2); });
-  fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  const even = () => { cards.forEach(c => c.style.minHeight = ''); const h = Math.max(...cards.filter(c => !c.classList.contains('open')).map(c => c.offsetHeight)); cards.forEach(c => { if (!c.classList.contains('open')) c.style.minHeight = h + 'px'; }); };
+  const fitAll = () => { fit(); even(); };
+  fitAll(); addEventListener('resize', fitAll); document.fonts && document.fonts.ready.then(fitAll);
 }
 
 /* Carrossel de depoimentos: setas, arraste, teclado e contador */

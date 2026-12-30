@@ -105,7 +105,7 @@ body{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.55;-we
 .tc figcaption{display:flex;align-items:center;gap:14px;margin-bottom:16px;min-height:72px}
 .tc img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.06);box-shadow:0 0 0 1px var(--nevoa),0 0 0 5px rgba(243,242,239,.9),0 0 0 6px var(--prata)}
 .tc b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
-.tc small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--grafite);margin-top:4px}
+.tc small{display:block;overflow-wrap:anywhere;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--grafite);margin-top:4px}
 .tc blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:17.5px;line-height:1.45;color:var(--grafite);height:calc(6 * 1.45em);overflow:hidden;transition:height .8s var(--ease);
   -webkit-mask-image:linear-gradient(#000 calc(100% - 2.4em),transparent);mask-image:linear-gradient(#000 calc(100% - 2.4em),transparent)}
 .tc.fits blockquote,.tc.open blockquote{-webkit-mask-image:none;mask-image:none}
@@ -144,6 +144,14 @@ body{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.55;-we
       <figure class="tc">
         <figcaption><img src="img/depo_marielle.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Marielle</b><small>endocrinologia</small></span></figcaption>
         <blockquote>O trabalho da Ana faz toda a diferença na organização e no funcionamento do meu consultório. Além de cuidar da agenda, das demandas dos pacientes e da emissão de notas fiscais, <mark>ela atua de forma muito proativa no resgate de pacientes antigos e no acompanhamento de novos leads.</mark> Um dos grandes diferenciais é a agilidade nas respostas, sempre com eficiência e atenção, o que melhora muito a experiência dos pacientes e facilita minha rotina.</blockquote>
+      </figure>
+      <figure class="tc">
+        <figcaption><img src="img/depo_raphael_sales.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dr. Raphael Sales Canêdo</b><small>cirurgia geral e da parede abdominal</small></span></figcaption>
+        <blockquote>Recomendo muito o trabalho da Ana. Estamos juntos no consultório há quase 3 anos e nesse período sempre tive um serviço muito bem prestado por ela e toda sua equipe, sem que nenhuma solicitação deixasse de ser atendida no prazo adequado. A equipe é muito prestativa e está de prontidão para resolver as demandas burocráticas da clínica e atender nossos pacientes com muita educação e esmero. Nosso objetivo é ter um atendimento humanizado, efetivo e ágil, para que os pacientes consigam resolver seus problemas e dores de maneira eficiente e sem enfrentar grandes dificuldades burocráticas. <mark>A participação da Ana tem sido imprescindível para garantir que esse objetivo seja sempre cumprido.</mark> Nota 10/10.</blockquote>
+      </figure>
+      <figure class="tc">
+        <figcaption><img src="img/depo_tassila_veloso.jpg" alt="" width="320" height="320" loading="lazy"><span><b>Dra. Tassila Veloso</b><small>geriatria</small></span></figcaption>
+        <blockquote>Ter a Ana como secretária é um privilégio! Uma profissional extremamente competente, organizada, proativa, responsável e de absoluta confiança. Como médica, <mark>valorizo muito a forma carinhosa, respeitosa e humanizada com que ela acolhe meus pacientes</mark>, além de toda a dedicação e eficiência na organização da minha rotina profissional. Ana é daquelas profissionais que fazem a diferença, que antecipam necessidades e desempenham seu trabalho com excelência e comprometimento. Sou muito grata pela nossa parceria e recomendo seu trabalho com toda a confiança e admiração!</blockquote>
       </figure>
     </div>
     <div class="dots" id="dots" aria-hidden="true"></div>
@@ -216,7 +224,8 @@ build(); requestAnimationFrame(loop);
       q.style.height = o ? q.scrollHeight + 'px' : ''; c.classList.toggle('open', o);
       b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'ler menos' : 'ler completo'; });
   });
-  const fit = () => cs.forEach(c => { if (c.classList.contains('open')) return; const q = c.querySelector('blockquote'); q.style.height = ''; c.classList.toggle('fits', q.scrollHeight <= q.clientHeight + 2); });
+  const fit = () => { cs.forEach(c => { c.style.minHeight = ''; if (c.classList.contains('open')) return; const q = c.querySelector('blockquote'); q.style.height = ''; c.classList.toggle('fits', q.scrollHeight <= q.clientHeight + 2); });
+    const h = Math.max(...cs.filter(c => !c.classList.contains('open')).map(c => c.offsetHeight)); cs.forEach(c => { if (!c.classList.contains('open')) c.style.minHeight = h + 'px'; }); };
   const upd = () => { const w = cs[0].offsetWidth + 12, i = Math.min(cs.length - 1, Math.round(tl.scrollLeft / w));
     const last = tl.scrollLeft >= tl.scrollWidth - tl.clientWidth - 4, k = last ? cs.length - 1 : i;
     [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k)); };
